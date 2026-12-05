@@ -1,74 +1,209 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EYE STUDY — Future Vision 03</title>
+
 <style>
 
-/* FUTURE VISION 03 */
+/* ========================================
+   EYE STUDY — FUTURE VISION 03
+======================================== */
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
 
 body{
+  margin:0;
+
   --bg:#070b1d;
   --rgb:7,11,29;
-  --text:#f1f4ff;
+  --fg:#f1f4ff;
   --muted:#a6b2ce;
   --accent:#69e3ff;
-  --card:#101831;
-  --line:#29375c;
-  --primary:#5e4fce;
-  --primaryText:#ffffff;
   --violet:#a38aff;
+  --panel:#101831;
+  --line:#29375c;
+  --button:#5e4fce;
+
+  --scale:1;
+
+  background:var(--bg);
+  color:var(--fg);
 
   font-family:system-ui,Arial,sans-serif;
+  font-size:calc(15px * var(--scale));
+  line-height:1.65;
+
+  transition:background .5s,color .5s;
+
+  color-scheme:dark;
 }
+
+/* СВЕТЛАЯ ТЕМА */
 
 body.light{
   --bg:#f5f7ff;
   --rgb:245,247,255;
-  --text:#16213e;
+  --fg:#16213e;
   --muted:#465775;
   --accent:#006b9c;
-  --card:#ffffff;
-  --line:#ccd7ed;
-  --primary:#5142b5;
-  --primaryText:#ffffff;
   --violet:#6540bb;
+  --panel:#fff;
+  --line:#ccd7ed;
+  --button:#5142b5;
+
+  color-scheme:light;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+/* ========================================
+   ВЕРХНЕЕ МЕНЮ
+======================================== */
+
+.nav{
+  position:sticky;
+  top:0;
+  z-index:30;
+
+  background:rgba(var(--rgb),.92);
+
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+
+  border-bottom:1px solid var(--line);
+
+  padding:14px 5%;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  font-weight:700;
+  font-size:1em;
+  letter-spacing:.12em;
+}
+
+.controls{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
 }
 
 /* КНОПКИ */
+
+button,select{
+  font:inherit;
+  font-size:.9em;
+
+  color:var(--fg);
+  background:var(--panel);
+
+  padding:.75em 1.1em;
+
+  border:1px solid var(--line);
+  border-radius:8px;
+
+  cursor:pointer;
+
+  transition:
+    background .3s,
+    border .3s,
+    box-shadow .3s;
+}
+
+button:hover:not(:disabled){
+  border-color:var(--accent);
+  box-shadow:0 0 18px #5589ff33;
+}
+
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
 
 button.primary,
 button.active{
   background:linear-gradient(
     120deg,
     #385baa,
-    var(--primary)
+    var(--button)
   );
 
   border-color:#817de4;
+
   color:white;
-
-  border-radius:8px;
+  font-weight:600;
 }
 
-button:hover:not(:disabled){
-  border-color:var(--accent);
-  box-shadow:0 0 20px #5589ff33;
+.nav button{
+  padding:.4em .65em;
+  font-size:.8em;
 }
 
-/* ГЛАВНЫЙ ЭКРАН */
+/* ========================================
+   ГЛАВНЫЙ ЭКРАН
+======================================== */
 
 .hero{
+  position:relative;
+
+  min-height:640px;
+  min-height:max(640px,calc(100svh - 75px));
+
+  padding:70px 6% 110px;
+
+  display:flex;
+  align-items:center;
+
   isolation:isolate;
+  overflow:hidden;
 }
 
 .hero::before{
+  content:"";
+
+  position:absolute;
+  inset:0;
   z-index:-3;
 
   background-image:
+
     linear-gradient(
       90deg,
-      #8297f412 1px,
+      #8297f411 1px,
       transparent 1px
     ),
+
     linear-gradient(
-      #8297f412 1px,
+      #8297f411 1px,
       transparent 1px
     );
 
@@ -81,122 +216,188 @@ button:hover:not(:disabled){
   );
 }
 
-.hero::after{
-  background:linear-gradient(
-    0deg,
-    var(--bg),
-    transparent 25%
+/* АНИМИРОВАННАЯ РАДУЖКА */
+
+.iris{
+  position:absolute;
+  z-index:-2;
+
+  right:-10%;
+  top:5%;
+
+  width:83%;
+  height:86%;
+
+  opacity:.95;
+
+  mask-image:linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 40%
   );
+
+  pointer-events:none;
 }
+
+.scan{
+  animation:eyescan 4s ease-in-out infinite alternate;
+}
+
+.orbit{
+  transform-origin:320px 300px;
+
+  animation:eyespin 42s linear infinite;
+}
+
+.orbit2{
+  transform-origin:320px 300px;
+
+  animation:eyespin 27s linear infinite reverse;
+}
+
+.pulse{
+  animation:eyepulse 4s ease-in-out infinite;
+}
+
+/* ГЛАВНЫЕ НАДПИСИ */
 
 .heroText{
-  max-width:38rem;
+  position:relative;
+  max-width:62%;
+
+  animation:eyeappear 1.1s both;
 }
 
-.heroText h1{
-  font-weight:650;
+h1{
+  font-size:3.4em;
   letter-spacing:-.055em;
+  line-height:1.07;
+  font-weight:650;
+
+  margin:.4em 0;
+
+  overflow-wrap:anywhere;
 }
 
-.heroText h1 .accent{
+h2{
+  font-size:2.5em;
+  line-height:1.15;
+  letter-spacing:-.04em;
+  font-weight:550;
+
+  margin:.4em 0;
+
+  overflow-wrap:anywhere;
+}
+
+h3{
+  font-size:1.4em;
+  line-height:1.4;
+  font-weight:550;
+
+  overflow-wrap:anywhere;
+}
+
+p{
+  color:var(--muted);
+
+  font-size:1em;
+  line-height:1.8;
+
+  overflow-wrap:anywhere;
+}
+
+small{
+  font-size:.72em;
+  font-weight:600;
+  letter-spacing:.12em;
+
+  color:var(--accent);
+}
+
+.accent{
+  color:var(--accent);
+}
+
+.gradient{
   background:linear-gradient(
     105deg,
     var(--accent),
     var(--violet)
   );
 
-  -webkit-background-clip:text;
   background-clip:text;
+  -webkit-background-clip:text;
 
   color:transparent;
 }
 
-.heroLabel::before{
-  width:8px;
-  height:8px;
+/* СТРЕЛКА ВНИЗ */
 
-  border-radius:50%;
-
-  box-shadow:0 0 15px var(--accent);
-}
-
-/* УБИРАЕМ СТАРУЮ ФОТОГРАФИЮ */
-
-#heroPhoto{
-  background:none!important;
-  filter:none!important;
-
+.down{
   position:absolute;
 
-  top:4%;
-  right:-6%;
+  bottom:18px;
+  left:50%;
 
-  width:77%;
-  height:90%;
+  transform:translateX(-50%);
 
-  z-index:-2;
+  background:transparent;
+  border:0;
 
-  pointer-events:none;
-
-  mask-image:linear-gradient(
-    90deg,
-    transparent,
-    #000 40%
-  );
-
-  transform:none!important;
+  text-align:center;
+  box-shadow:none;
 }
 
-/* НОВАЯ РАДУЖКА */
-
-.futureIris{
-  display:block;
-
-  width:100%;
-  height:100%;
-
-  overflow:visible;
+.down:hover{
+  box-shadow:none!important;
 }
 
-.futureOrbit{
-  transform-origin:320px 300px;
-  animation:futureSpin 42s linear infinite;
+.arrow{
+  width:13px;
+  height:13px;
+
+  border-right:2px solid var(--accent);
+  border-bottom:2px solid var(--accent);
+
+  margin:10px auto;
+
+  animation:eyebounce 1.8s infinite ease-in-out;
 }
 
-.futureOrbitReverse{
-  transform-origin:320px 300px;
-  animation:futureSpin 27s linear infinite reverse;
-}
+/* ========================================
+   РАЗДЕЛЫ САЙТА
+======================================== */
 
-.futureScan{
-  animation:futureScan 4s ease-in-out infinite alternate;
-}
+.section{
+  max-width:1300px;
+  margin:auto;
 
-.futurePulse{
-  animation:futurePulse 3s ease-in-out infinite;
-}
+  padding:76px 7%;
 
-#futureCore{
-  transition:transform .15s ease-out;
+  scroll-margin-top:80px;
 }
-
-/* КАРТОЧКИ */
 
 .panel{
-  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line);
+
   border-radius:13px;
+  padding:23px;
+
+  margin:15px 0;
+
+  position:relative;
+  overflow:hidden;
+
+  overflow-wrap:anywhere;
 }
 
 .panel::before{
   content:"";
 
-  position:absolute;
-
-  top:0;
-  left:15%;
-
-  width:70%;
   height:1px;
+  width:70%;
 
   background:linear-gradient(
     90deg,
@@ -205,118 +406,400 @@ button:hover:not(:disabled){
     transparent
   );
 
+  position:absolute;
+
+  top:0;
+  left:15%;
+
+  opacity:.8;
+
   pointer-events:none;
 }
 
-.metric{
-  background:var(--card);
+.flex{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 
-  border:1px solid var(--line);
-  border-radius:12px;
-
-  padding:22px;
+  gap:10px;
+  flex-wrap:wrap;
 }
 
-.metric strong{
-  font-weight:350;
+/* ПЛАВНОЕ ПОЯВЛЕНИЕ НАДПИСЕЙ */
+
+body.motion .reveal{
+  opacity:0;
+
+  transform:translateY(30px);
+  filter:blur(7px);
+
+  transition:
+    opacity .9s,
+    transform .9s,
+    filter .9s;
+}
+
+body.motion .reveal.visible{
+  opacity:1;
+  transform:none;
+  filter:none;
+}
+
+/* ========================================
+   КАРТОЧКИ ИССЛЕДОВАНИЯ
+======================================== */
+
+.chips{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+
+  gap:10px;
+  margin-top:24px;
+}
+
+.chip{
+  padding:15px;
+
+  border:1px solid var(--line);
+  border-radius:10px;
+
+  background:var(--panel);
+
+  overflow-wrap:anywhere;
+}
+
+.chip p{
+  font-size:.85em;
+
+  margin:5px 0;
+}
+
+.chip strong{
+  font-size:2.3em;
+  font-weight:400;
+
+  color:var(--accent);
 }
 
 .tag{
-  border-radius:7px;
+  padding:.6em .8em;
+
+  border:1px solid var(--line);
+  border-radius:6px;
+
+  font-size:.85em;
 }
 
-/* ПРОГРЕСС */
+/* ========================================
+   СОГЛАСИЕ И КОНФИДЕНЦИАЛЬНОСТЬ
+======================================== */
 
-.progressFill{
-  background:linear-gradient(
-    90deg,
-    var(--violet),
-    var(--accent)
-  );
+.privacy{
+  background:rgba(var(--rgb),.5);
+
+  border:1px solid var(--line);
+  border-radius:10px;
+
+  padding:1em;
+
+  margin:18px 0;
+}
+
+.check{
+  display:flex;
+  align-items:flex-start;
+
+  gap:.8em;
+
+  padding:.8em 0;
+
+  cursor:pointer;
+}
+
+.check input{
+  width:1.2em;
+  height:1.2em;
+
+  flex-shrink:0;
+
+  margin-top:.3em;
+
+  accent-color:#6959d8;
+}
+
+/* ========================================
+   ОПРОС
+======================================== */
+
+.option{
+  width:100%;
+
+  display:block;
+  text-align:left;
+
+  padding:1em;
+
+  margin:9px 0;
+
+  background:rgba(var(--rgb),.4);
+
+  overflow-wrap:anywhere;
 }
 
 .option.chosen{
   border-color:var(--accent);
 
   box-shadow:
-    inset 4px 0 var(--accent),
-    0 0 15px #5589ff22;
-
-  background:rgba(90,140,255,.06);
+    inset 3px 0 var(--accent),
+    0 0 12px #5d93ff19;
 }
 
-.counter{
+/* ИНДИКАТОР ПРОГРЕССА */
+
+.bar{
+  height:6px;
+
+  background:var(--line);
+
+  overflow:hidden;
+  border-radius:5px;
+}
+
+.fill{
+  height:100%;
+
   background:linear-gradient(
-    120deg,
-    var(--accent),
-    var(--violet)
+    90deg,
+    var(--violet),
+    var(--accent)
   );
 
-  -webkit-background-clip:text;
-  background-clip:text;
-
-  color:transparent;
+  transition:width .5s;
 }
 
-/* БЛАГОДАРНОСТЬ */
+/* ========================================
+   БЛАГОДАРНОСТЬ
+======================================== */
+
+.success{
+  text-align:center;
+  padding:20px 0;
+
+  animation:eyeappear .8s both;
+}
 
 .successIcon{
-  border:2px solid var(--accent);
+  width:3em;
+  height:3em;
 
-  box-shadow:
-    0 0 25px #69e3ff33,
-    0 0 55px #817de422;
+  display:grid;
+  place-items:center;
+
+  border:1px solid var(--accent);
+  border-radius:50%;
+
+  margin:22px auto;
+
+  font-size:2em;
+
+  color:var(--accent);
+
+  box-shadow:0 0 30px #69e3ff33;
 }
 
-.success h2{
-  background:linear-gradient(
-    105deg,
-    var(--accent),
-    var(--violet)
+/* ========================================
+   СТАТИСТИКА
+======================================== */
+
+.statline{
+  display:flex;
+  justify-content:space-between;
+
+  gap:10px;
+  flex-wrap:wrap;
+
+  font-size:.9em;
+
+  margin:15px 0 7px;
+}
+
+.statline span:last-child{
+  color:var(--accent);
+
+  font-variant-numeric:tabular-nums;
+}
+
+.donut{
+  width:min(185px,100%);
+  aspect-ratio:1;
+
+  border-radius:50%;
+
+  margin:25px auto;
+
+  display:grid;
+  place-items:center;
+}
+
+.donutCenter{
+  width:72%;
+  height:72%;
+
+  border-radius:50%;
+
+  background:var(--panel);
+
+  display:grid;
+  place-items:center;
+
+  color:var(--accent);
+
+  font-size:1.5em;
+}
+
+/* ========================================
+   ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ
+======================================== */
+
+body.large .nav{
+  position:relative;
+}
+
+body.large .hero{
+  padding-top:330px;
+  align-items:flex-end;
+}
+
+body.large .iris{
+  top:0;
+  right:0;
+
+  width:100%;
+  height:330px;
+
+  mask-image:linear-gradient(
+    0deg,
+    transparent,
+    #000 40%
   );
-
-  -webkit-background-clip:text;
-  background-clip:text;
-
-  color:transparent;
 }
 
-/* АНИМАЦИИ */
-
-@keyframes futureSpin{
-  to{
-    transform:rotate(360deg);
-  }
+body.large .heroText{
+  max-width:100%;
 }
 
-@keyframes futureScan{
+body.large .chips{
+  grid-template-columns:1fr;
+}
+
+/* ========================================
+   НИЖНЯЯ ЧАСТЬ САЙТА
+======================================== */
+
+footer{
+  border-top:1px solid var(--line);
+
+  padding:35px 7%;
+
+  font-size:.85em;
+
+  color:var(--muted);
+}
+
+/* ========================================
+   АНИМАЦИИ
+======================================== */
+
+@keyframes eyescan{
+
   from{
     transform:translateY(-150px);
-    opacity:.3;
+    opacity:.25;
   }
 
   to{
     transform:translateY(150px);
-    opacity:.95;
+    opacity:.9;
   }
+
 }
 
-@keyframes futurePulse{
+@keyframes eyespin{
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}
+
+@keyframes eyepulse{
+
   50%{
-    opacity:.35;
+    opacity:.45;
   }
+
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ */
+@keyframes eyebounce{
 
-@media(max-width:800px){
+  0%,100%{
 
-  #heroPhoto{
-    width:124%;
-    height:400px;
+    transform:
+      translateY(0)
+      rotate(45deg);
 
-    top:0;
+  }
+
+  50%{
+
+    transform:
+      translateY(8px)
+      rotate(45deg);
+
+  }
+
+}
+
+@keyframes eyeappear{
+
+  from{
+    opacity:0;
+    filter:blur(8px);
+
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    filter:none;
+
+    transform:none;
+  }
+
+}
+
+/* ========================================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+======================================== */
+
+@media(max-width:700px){
+
+  .hero{
+    align-items:flex-end;
+
+    padding:320px 6% 100px;
+
+    min-height:690px;
+  }
+
+  .iris{
     right:-12%;
+    top:0;
+
+    width:124%;
+    height:350px;
 
     mask-image:linear-gradient(
       0deg,
@@ -325,458 +808,3451 @@ button:hover:not(:disabled){
     );
   }
 
-  .hero{
-    padding-top:330px;
+  .heroText{
+    max-width:100%;
   }
 
-  .hero::before{
-    background-image:
-      linear-gradient(
-        90deg,
-        #8297f40c 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        #8297f40c 1px,
-        transparent 1px
-      );
+  h1{
+    font-size:2.65em;
+  }
 
-    background-size:35px 35px;
+  h2{
+    font-size:2em;
+  }
+
+  .section{
+    padding:60px 5%;
+  }
+
+  .panel{
+    padding:17px;
+  }
+
+  .chip{
+    padding:10px;
+  }
+
+  .nav{
+    position:relative;
   }
 
 }
 
-/* УВЕЛИЧЕННЫЙ ТЕКСТ */
-
-body.largeText #heroPhoto{
-  width:100%;
-  height:380px;
-
-  top:0;
-  right:0;
-
-  mask-image:linear-gradient(
-    0deg,
-    transparent,
-    #000 45%
-  );
-}
-
-body.largeText .heroText{
-  max-width:100%;
-}
-
-body.largeText .hero{
-  padding-top:400px;
-}
-
-body.largeText h1{
-  overflow-wrap:anywhere;
-}
-
-/* ПОДДЕРЖКА СИСТЕМНЫХ
-   НАСТРОЕК АНИМАЦИИ */
+/* ОТКЛЮЧЕНИЕ АНИМАЦИЙ,
+   ЕСЛИ ВКЛЮЧЕНО В НАСТРОЙКАХ УСТРОЙСТВА */
 
 @media(prefers-reduced-motion:reduce){
 
-  .futureOrbit,
-  .futureOrbitReverse,
-  .futureScan,
-  .futurePulse{
+  *,
+  *::before,
+  *::after{
+
     animation:none!important;
+    transition:none!important;
+
+    scroll-behavior:auto!important;
+
+  }
+
+  body.motion .reveal{
+
+    opacity:1;
+    filter:none;
+
+    transform:none;
+
+  }
+
+  .arrow{
+    transform:rotate(45deg);
   }
 
 }
 
 </style>
+</head>
+
+<body>
+
+<!-- ========================================
+     ВЕРХНЕЕ МЕНЮ
+======================================== -->
+
+<nav class="nav">
+
+  <div class="logo">
+
+    <svg width="30" height="30"
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true">
+
+      <circle cx="18" cy="18" r="13"
+        stroke="var(--accent)"
+        stroke-width="1.2"
+        stroke-dasharray="16 5"/>
+
+      <path d="M4 18Q18 3 32 18Q18 33 4 18Z"
+        stroke="var(--accent)"
+        stroke-width="1.3"/>
+
+      <circle cx="18" cy="18" r="5"
+        fill="var(--violet)"/>
+
+    </svg>
+
+    <div>
+
+      EYE<span class="accent">STUDY.</span>
+
+      <div style="
+        font-size:.55em;
+        letter-spacing:.14em;
+        color:var(--muted)
+      " data-t="logo">
+
+        ИССЛЕДОВАНИЕ ЗРЕНИЯ
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="controls">
+
+    <!-- ЯЗЫКИ -->
+
+    <button data-lang="1">KZ</button>
+
+    <button data-lang="0" class="active">RU</button>
+
+    <button data-lang="2">EN</button>
+
+    <!-- СВЕТЛАЯ И ТЕМНАЯ ТЕМЫ -->
+
+    <button id="eTheme"
+      aria-label="Сменить тему">☀</button>
+
+    <!-- РАЗМЕР ТЕКСТА -->
+
+    <button id="eMinus"
+      aria-label="Уменьшить текст">A−</button>
+
+    <button id="eReset"
+      aria-label="Обычный размер текста">A</button>
+
+    <button id="ePlus"
+      aria-label="Увеличить текст">A+</button>
+
+    <span id="eSize"
+      aria-live="polite"
+      style="
+        font-size:.75em;
+        color:var(--muted)
+      ">100%</span>
+
+  </div>
+
+</nav>
+
+<!-- ========================================
+     ГЛАВНАЯ СТРАНИЦА
+======================================== -->
+
+<header class="hero" id="eHero">
+
+<svg class="iris"
+  viewBox="0 0 640 600"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true">
+
+  <defs>
+
+    <radialGradient id="eglow">
+
+      <stop offset="0"
+        stop-color="#75dfff"
+        stop-opacity=".2"/>
+
+      <stop offset=".55"
+        stop-color="#4e55c2"
+        stop-opacity=".23"/>
+
+      <stop offset="1"
+        stop-color="#5957b5"
+        stop-opacity="0"/>
+
+    </radialGradient>
+
+    <radialGradient id="eiris">
+
+      <stop offset="0" stop-color="#030714"/>
+      <stop offset=".35" stop-color="#080c23"/>
+      <stop offset=".42" stop-color="#315d9d"/>
+      <stop offset=".57" stop-color="#83dbff"/>
+      <stop offset=".7" stop-color="#5552ba"/>
+      <stop offset=".88" stop-color="#192849"/>
+      <stop offset="1" stop-color="#080d20"/>
+
+    </radialGradient>
+
+    <radialGradient id="eshade">
+
+      <stop offset="0"
+        stop-color="#000"
+        stop-opacity="0"/>
+
+      <stop offset=".72"
+        stop-color="#0a102a"
+        stop-opacity="0"/>
+
+      <stop offset="1"
+        stop-color="#050a18"
+        stop-opacity=".85"/>
+
+    </radialGradient>
+
+    <linearGradient id="elaser">
+
+      <stop stop-color="#75eaff"
+        stop-opacity="0"/>
+
+      <stop offset=".5"
+        stop-color="#a6faff"/>
+
+      <stop offset="1"
+        stop-color="#75eaff"
+        stop-opacity="0"/>
+
+    </linearGradient>
+
+    <clipPath id="eclip">
+
+      <circle cx="320" cy="300" r="153"/>
+
+    </clipPath>
+
+  </defs>
+
+  <!-- СВЕЧЕНИЕ -->
+
+  <circle cx="320" cy="300" r="290"
+    fill="url(#eglow)"/>
+
+  <!-- РАДУЖКА -->
+
+  <g id="eCore"
+    style="transition:transform .18s ease-out">
+
+    <circle cx="320" cy="300" r="153"
+      fill="url(#eiris)"/>
+
+    <g id="eFibers"
+      clip-path="url(#eclip)"></g>
+
+    <circle cx="320" cy="300" r="153"
+      fill="url(#eshade)"/>
+
+    <circle cx="320" cy="300" r="52"
+      fill="#030611"
+      stroke="#355c9d"
+      stroke-width="3"/>
+
+    <ellipse cx="290" cy="266"
+      rx="18"
+      ry="9"
+      transform="rotate(-30 290 266)"
+      fill="#f0fcff"
+      opacity=".8"/>
+
+  </g>
+
+  <!-- ВРАЩАЮЩИЕСЯ КОЛЬЦА -->
+
+  <circle cx="320" cy="300" r="167"
+    fill="none"
+    stroke="#67d9ff"
+    stroke-width="1.5"
+    opacity=".7"/>
+
+  <g class="orbit" fill="none">
+
+    <circle cx="320" cy="300" r="184"
+      stroke="#7e83ff"
+      stroke-width="2"
+      stroke-dasharray="85 18 5 20"/>
+
+    <circle cx="320" cy="300" r="201"
+      stroke="#6edbff"
+      stroke-width="1"
+      stroke-dasharray="2 8"/>
+
+    <circle cx="320" cy="300" r="222"
+      stroke="#747aff"
+      stroke-opacity=".5"
+      stroke-dasharray="120 100"/>
+
+  </g>
+
+  <g class="orbit2" fill="none">
+
+    <circle cx="320" cy="300" r="239"
+      stroke="#9b8aff"
+      stroke-width="4"
+      stroke-dasharray="45 345 80 180"/>
+
+    <circle cx="320" cy="300" r="255"
+      stroke="#589ad5"
+      stroke-width=".8"
+      stroke-dasharray="5 20"/>
+
+  </g>
+
+  <!-- РАМКА СКАНЕРА -->
+
+  <g stroke="#63e8ff"
+    opacity=".5"
+    fill="none">
+
+    <path d="
+      M60 160V104H120
+      M520 104H580V160
+      M60 440V496H120
+      M520 496H580V440
+    "/>
+
+    <path d="
+      M320 25V47
+      M320 553V575
+      M45 300H65
+      M575 300H595
+    "/>
+
+  </g>
+
+  <!-- СКАНИРУЮЩАЯ ЛИНИЯ -->
+
+  <g class="scan">
+
+    <rect x="70" y="280"
+      width="500"
+      height="40"
+      fill="#64ccff"
+      opacity=".035"/>
+
+    <rect x="70" y="299"
+      width="500"
+      height="2"
+      fill="url(#elaser)"/>
+
+  </g>
+
+  <!-- ДЕКОРАТИВНЫЕ НАДПИСИ -->
+
+  <g fill="var(--accent)"
+    font-family="monospace"
+    letter-spacing="2">
+
+    <text x="75" y="90"
+      id="eVisionLabel"
+      data-t="vision"
+      font-size="11">
+
+      ЗРЕНИЕ / 03
+
+    </text>
+
+    <text x="420" y="525"
+      id="eOpticalLabel"
+      data-t="optical"
+      font-size="11">
+
+      ОПТИКА
+
+    </text>
+
+    <text x="80" y="525"
+      id="eBrandLabel"
+      font-size="11">
+
+      EYE STUDY
+
+    </text>
+
+  </g>
+
+  <circle class="pulse"
+    cx="560"
+    cy="89"
+    r="4"
+    fill="#76eaff"/>
+
+</svg>
+
+<!-- ГЛАВНЫЕ НАДПИСИ -->
+
+<div class="heroText">
+
+  <div style="
+    display:flex;
+    align-items:center;
+    gap:8px
+  ">
+
+    <span style="
+      width:7px;
+      height:7px;
+      flex-shrink:0;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 12px var(--accent)
+    "></span>
+
+    <small data-t="tag">
+
+      ИССЛЕДОВАНИЕ ПРОБЛЕМ СО ЗРЕНИЕМ
+
+    </small>
+
+  </div>
+
+  <h1>
+
+    <span data-t="head">
+
+      ПОСМОТРИ НА МИР
+
+    </span>
+
+    <br>
+
+    <span class="gradient" data-t="accent">
+
+      ИНАЧЕ.
+
+    </span>
+
+  </h1>
+
+  <p style="max-width:30em" data-t="intro">
+
+    Как повседневные привычки связаны с нашим зрением?
+    Стань частью научного исследования.
+
+  </p>
+
+  <div style="
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-top:28px
+  ">
+
+    <button class="primary"
+      data-go="eSurvey"
+      data-t="start">
+
+      Пройти опрос ↗
+
+    </button>
+
+    <button data-go="eAbout"
+      data-t="more">
+
+      Подробнее
+
+    </button>
+
+  </div>
+
+  <div style="
+    margin-top:28px;
+    display:flex;
+    gap:8px;
+    align-items:center
+  ">
+
+    <div style="
+      width:28px;
+      height:1px;
+      background:var(--accent)
+    "></div>
+
+    <small data-t="mission">
+
+      НАУКА · ЗРЕНИЕ · БУДУЩЕЕ
+
+    </small>
+
+  </div>
+
+</div>
+
+<button class="down" data-go="eAbout">
+
+  <small data-t="scroll">
+
+    ЛИСТАЙ ВНИЗ
+
+  </small>
+
+  <div class="arrow"></div>
+
+</button>
+
+</header>
+
+<!-- ========================================
+     О ПРОЕКТЕ
+======================================== -->
+
+<section class="section" id="eAbout">
+
+<div class="reveal">
+
+  <small>
+
+    01 / <span data-t="about">О ПРОЕКТЕ</span>
+
+  </small>
+
+  <h2 data-t="aboutTitle">
+
+    Будущее начинается с твоего взгляда.
+
+  </h2>
+
+  <p data-t="aboutText"></p>
+
+  <div class="chips">
+
+    <div class="chip">
+
+      <strong>20</strong>
+
+      <p data-t="questions"></p>
+
+    </div>
+
+    <div class="chip">
+
+      <strong>03</strong>
+
+      <p data-t="languages"></p>
+
+    </div>
+
+    <div class="chip">
+
+      <strong>04</strong>
+
+      <p data-t="groups"></p>
+
+    </div>
+
+  </div>
+
+  <div class="panel"
+    style="margin-top:25px">
+
+    <div class="flex">
+
+      <small data-t="focus"></small>
+
+      <span class="accent">◎</span>
+
+    </div>
+
+    <div style="
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:16px
+    ">
+
+      <span class="tag" data-t="screen"></span>
+
+      <span class="tag" data-t="health"></span>
+
+      <span class="tag" data-t="habits"></span>
+
+      <span class="tag" data-t="prevention"></span>
+
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- ========================================
+     СОГЛАСИЕ И ОПРОС
+======================================== -->
+
+<section class="section" id="eSurvey">
+
+<div class="reveal">
+
+  <small>
+
+    02 / <span data-t="survey"></span>
+
+  </small>
+
+  <h2 data-t="surveyTitle"></h2>
+
+  <p data-t="notice"></p>
+
+  <!-- СОГЛАСИЕ -->
+
+  <div class="panel" id="eConsent">
+
+    <div class="flex">
+
+      <small data-t="consentTag"></small>
+
+      <svg width="35" height="35"
+        viewBox="0 0 40 40"
+        fill="none"
+        aria-hidden="true">
+
+        <path
+          d="M20 3L34 9V20Q34 31 20 37Q6 31 6 20V9Z"
+          stroke="var(--accent)"
+          stroke-width="1.7"/>
+
+        <path
+          d="M12 20L18 26L28 15"
+          stroke="var(--accent)"
+          stroke-width="2"/>
+
+      </svg>
+
+    </div>
+
+    <h3 data-t="consentTitle"></h3>
+
+    <p data-t="consentText"></p>
+
+    <div class="privacy">
+
+      <h3 style="margin-top:0"
+        data-t="privacyTitle"></h3>
+
+      <p data-t="privacyText"></p>
+
+      <p data-t="voluntary"></p>
+
+      <p data-t="minor"></p>
+
+    </div>
+
+    <label class="check">
+
+      <input type="checkbox"
+        id="eConsentCheck">
+
+      <span data-t="consentCheck"></span>
+
+    </label>
+
+    <label class="check">
+
+      <input type="checkbox"
+        id="ePrivacyCheck">
+
+      <span data-t="privacyCheck"></span>
+
+    </label>
+
+    <button id="eBegin"
+      class="primary"
+      data-t="begin"
+      disabled></button>
+
+    <p style="font-size:.85em"
+      data-t="hint"></p>
+
+  </div>
+
+  <!-- ВОПРОСЫ -->
+
+  <div class="panel"
+    id="eQuiz"
+    hidden></div>
+
+</div>
+
+</section>
+
+<!-- ========================================
+     СТАТИСТИКА
+======================================== -->
+
+<section class="section" id="eStats">
+
+<div class="reveal">
+
+  <small>
+
+    03 / <span data-t="stats"></span>
+
+  </small>
+
+  <h2 data-t="statsTitle"></h2>
+
+  <!-- ЗАБЛОКИРОВАННАЯ СТАТИСТИКА -->
+
+  <div class="panel"
+    id="eLocked"
+    style="
+      text-align:center;
+      padding:40px 20px
+    ">
+
+    <svg width="70" height="70"
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true">
+
+      <rect x="12" y="29"
+        width="40"
+        height="28"
+        rx="6"
+        stroke="var(--violet)"
+        stroke-width="2.5"/>
+
+      <path
+        d="M21 29V19a11 11 0 0 1 22 0v10"
+        stroke="var(--accent)"
+        stroke-width="2.5"/>
+
+      <circle cx="32" cy="41"
+        r="3"
+        fill="var(--accent)"/>
+
+      <path d="M32 44V49"
+        stroke="var(--accent)"
+        stroke-width="2.5"/>
+
+    </svg>
+
+    <h3 data-t="lockedTitle"></h3>
+
+    <p data-t="lockedText"></p>
+
+    <button class="primary"
+      data-go="eSurvey"
+      data-t="start"></button>
+
+  </div>
+
+  <!-- РЕЗУЛЬТАТЫ ПОСЛЕ ОТПРАВКИ -->
+
+  <div id="eOpen" hidden>
+
+    <p data-t="demo"></p>
+
+    <div id="eResults"></div>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- ========================================
+     ПОДПИСЬ АВТОРА
+======================================== -->
+
+<footer>
+
+  <div style="
+    letter-spacing:.15em;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:12px
+  ">
+
+    EYE STUDY.
+
+  </div>
+
+  EYE STUDY © 2026 — Апсаликова Амина
+
+</footer>
 
 <script>
 
-(function(){
+(()=>{
 
-  document.title='EYE STUDY — Future Vision';
+/* ========================================
+   ОСНОВНЫЕ НАСТРОЙКИ
+======================================== */
 
-  const photo=document.getElementById('heroPhoto');
+const root=document.body;
 
-  /* СОЗДАНИЕ АНИМИРОВАННОГО ГЛАЗА */
+const $=id=>document.getElementById(id);
 
-  photo.innerHTML=`
+const reduced=matchMedia(
+  '(prefers-reduced-motion: reduce)'
+);
 
-  <svg class="futureIris"
-    viewBox="0 0 640 600"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true">
+const STORAGE_KEY='eye-study-future-complete-v5';
 
-    <defs>
+/* ========================================
+   СОЗДАНИЕ ТЕКСТУРЫ РАДУЖКИ
+======================================== */
 
-      <radialGradient id="futureGlow">
+const ns='http://www.w3.org/2000/svg';
 
-        <stop offset="0"
-          stop-color="#75dfff"
-          stop-opacity=".2"/>
+for(let i=0;i<420;i++){
 
-        <stop offset=".55"
-          stop-color="#4e55c2"
-          stop-opacity=".23"/>
+  const a=i*Math.PI*2/420;
 
-        <stop offset="1"
-          stop-color="#5957b5"
-          stop-opacity="0"/>
+  const r1=55+(i*17)%29;
 
-      </radialGradient>
+  const r2=118+(i*31)%36;
 
-      <radialGradient id="futureGradient">
+  const rm=(r1+r2)/2;
 
-        <stop offset="0" stop-color="#030714"/>
-        <stop offset=".35" stop-color="#080c23"/>
-        <stop offset=".42" stop-color="#315d9d"/>
-        <stop offset=".57" stop-color="#83dbff"/>
-        <stop offset=".7" stop-color="#5552ba"/>
-        <stop offset=".88" stop-color="#192849"/>
-        <stop offset="1" stop-color="#080d20"/>
+  const p=document.createElementNS(ns,'path');
 
-      </radialGradient>
+  p.setAttribute('d',`
 
-      <radialGradient id="futureShade">
+    M${320+r1*Math.cos(a)}
+     ${300+r1*Math.sin(a)}
 
-        <stop offset="0"
-          stop-color="#000"
-          stop-opacity="0"/>
+    Q${320+rm*Math.cos(a+.025)}
+     ${300+rm*Math.sin(a+.025)}
 
-        <stop offset=".72"
-          stop-color="#0a102a"
-          stop-opacity="0"/>
+     ${320+r2*Math.cos(a+.012)}
+     ${300+r2*Math.sin(a+.012)}
 
-        <stop offset="1"
-          stop-color="#050a18"
-          stop-opacity=".85"/>
+  `);
 
-      </radialGradient>
+  p.setAttribute('fill','none');
 
-      <linearGradient id="futureLaser">
+  p.setAttribute('stroke',[
 
-        <stop stop-color="#75eaff"
-          stop-opacity="0"/>
-
-        <stop offset=".5"
-          stop-color="#a6faff"/>
-
-        <stop offset="1"
-          stop-color="#75eaff"
-          stop-opacity="0"/>
-
-      </linearGradient>
-
-      <clipPath id="futureClip">
-
-        <circle cx="320" cy="300" r="153"/>
-
-      </clipPath>
-
-    </defs>
-
-
-    <!-- СВЕЧЕНИЕ -->
-
-    <circle cx="320" cy="300" r="290"
-      fill="url(#futureGlow)"/>
-
-
-    <!-- РАДУЖКА ГЛАЗА -->
-
-    <g id="futureCore">
-
-      <circle cx="320" cy="300" r="153"
-        fill="url(#futureGradient)"/>
-
-      <g id="futureFibers"
-        clip-path="url(#futureClip)">
-      </g>
-
-      <circle cx="320" cy="300" r="153"
-        fill="url(#futureShade)"/>
-
-      <circle cx="320" cy="300" r="52"
-        fill="#030611"
-        stroke="#355c9d"
-        stroke-width="3"/>
-
-      <ellipse cx="290" cy="266"
-        rx="18" ry="9"
-        transform="rotate(-30 290 266)"
-        fill="#f0fcff"
-        opacity=".8"/>
-
-    </g>
-
-
-    <!-- ВНУТРЕННЕЕ КОЛЬЦО -->
-
-    <circle cx="320" cy="300" r="167"
-      fill="none"
-      stroke="#67d9ff"
-      stroke-width="1.5"
-      opacity=".7"/>
-
-
-    <!-- ВРАЩАЮЩИЕСЯ КОЛЬЦА -->
-
-    <g class="futureOrbit"
-      fill="none">
-
-      <circle cx="320" cy="300" r="184"
-        stroke="#7e83ff"
-        stroke-width="2"
-        stroke-dasharray="85 18 5 20"/>
-
-      <circle cx="320" cy="300" r="201"
-        stroke="#6edbff"
-        stroke-width="1"
-        stroke-dasharray="2 8"/>
-
-      <circle cx="320" cy="300" r="222"
-        stroke="#747aff"
-        stroke-opacity=".5"
-        stroke-dasharray="120 100"/>
-
-    </g>
-
-
-    <!-- ОБРАТНОЕ ВРАЩЕНИЕ -->
-
-    <g class="futureOrbitReverse"
-      fill="none">
-
-      <circle cx="320" cy="300" r="239"
-        stroke="#9b8aff"
-        stroke-width="4"
-        stroke-dasharray="45 345 80 180"/>
-
-      <circle cx="320" cy="300" r="255"
-        stroke="#589ad5"
-        stroke-width=".8"
-        stroke-dasharray="5 20"/>
-
-    </g>
-
-
-    <!-- ДЕТАЛИ ИНТЕРФЕЙСА -->
-
-    <g stroke="#63e8ff"
-      opacity=".5"
-      fill="none">
-
-      <path d="
-        M60 160V104H120
-        M520 104H580V160
-        M60 440V496H120
-        M520 496H580V440
-      "/>
-
-      <path d="
-        M320 25V47
-        M320 553V575
-        M45 300H65
-        M575 300H595
-      "/>
-
-    </g>
-
-
-    <!-- ЛАЗЕРНОЕ СКАНИРОВАНИЕ -->
-
-    <g class="futureScan">
-
-      <rect x="70" y="280"
-        width="500"
-        height="40"
-        fill="#64ccff"
-        opacity=".045"/>
-
-      <rect x="70" y="299"
-        width="500"
-        height="2"
-        fill="url(#futureLaser)"/>
-
-    </g>
-
-
-    <!-- СВЕТЯЩИЙСЯ ИНДИКАТОР -->
-
-    <circle class="futurePulse"
-      cx="560"
-      cy="89"
-      r="4"
-      fill="#76eaff"/>
-
-  </svg>
-
-  `;
-
-
-  /* ТЕКСТУРА РАДУЖКИ */
-
-  const ns='http://www.w3.org/2000/svg';
-
-  const fibers=
-    document.getElementById('futureFibers');
-
-  const irisColors=[
     '#8dcfff',
     '#6586dd',
     '#293b85',
     '#a4a0ee',
     '#3bc8df',
     '#080f35'
-  ];
 
-  for(let i=0;i<420;i++){
+  ][i%6]);
 
-    const angle=i*Math.PI*2/420;
+  p.setAttribute(
+    'stroke-width',
+    .4+(i%5)*.32
+  );
 
-    const r1=55+(i*17)%29;
+  p.setAttribute(
+    'opacity',
+    .25+(i%7)*.095
+  );
 
-    const r2=118+(i*31)%36;
+  $('eFibers').appendChild(p);
 
-    const rm=(r1+r2)/2;
+}
 
-    const path=document.createElementNS(
-      ns,
-      'path'
-    );
+/* ДВИЖЕНИЕ ГЛАЗА ЗА КУРСОРОМ */
 
-    path.setAttribute('d',`
+$('eHero').addEventListener('pointermove',e=>{
 
-      M${320+r1*Math.cos(angle)}
-       ${300+r1*Math.sin(angle)}
+  if(reduced.matches)return;
 
-      Q${320+rm*Math.cos(angle+.025)}
-       ${300+rm*Math.sin(angle+.025)}
+  if(e.pointerType==='touch')return;
 
-       ${320+r2*Math.cos(angle+.012)}
-       ${300+r2*Math.sin(angle+.012)}
+  const r=$('eHero').getBoundingClientRect();
 
-    `);
+  $('eCore').style.transform=
 
-    path.setAttribute(
-      'fill',
-      'none'
-    );
+    `translate(
+      ${((e.clientX-r.left)/r.width-.5)*20}px,
+      ${((e.clientY-r.top)/r.height-.5)*20}px
+    )`;
 
-    path.setAttribute(
-      'stroke',
-      irisColors[i%6]
-    );
+});
 
-    path.setAttribute(
-      'stroke-width',
-      .4+(i%5)*.32
-    );
+$('eHero').addEventListener('pointerleave',()=>{
 
-    path.setAttribute(
-      'opacity',
-      .25+(i%7)*.095
-    );
+  $('eCore').style.transform='none';
 
-    fibers.appendChild(path);
+});
+
+/* ========================================
+   СОСТОЯНИЕ САЙТА
+======================================== */
+
+let lang=0;
+let step=0;
+let answers={};
+
+let started=false;
+let done=false;
+
+let confirming=false;
+let withdrawing=false;
+
+let records=[];
+
+let age='all';
+let chart='bar';
+let scale=100;
+
+const tr=(...v)=>v[lang];
+
+/* ========================================
+   ВАРИАНТЫ ОТВЕТОВ
+======================================== */
+
+const F=[
+
+  ['Часто','Иногда','Редко','Никогда'],
+
+  ['Жиі','Кейде','Сирек','Ешқашан'],
+
+  ['Often','Sometimes','Rarely','Never']
+
+];
+
+const Y=[
+
+  ['Да','Нет','Не знаю'],
+
+  ['Иә','Жоқ','Білмеймін'],
+
+  ['Yes','No','Not sure']
+
+];
+
+/* ========================================
+   ВСЕ 20 ВОПРОСОВ НА ТРЕХ ЯЗЫКАХ
+======================================== */
+
+const q=[
+
+/* 1 */
+
+[
+  [
+    'Сколько вам лет?',
+    'Жасыңыз нешеде?',
+    'How old are you?'
+  ],
+
+  [
+    ['11–13 лет','14–16 лет','17–18 лет','19 лет и старше'],
+
+    ['11–13 жас','14–16 жас','17–18 жас','19 жас және одан жоғары'],
+
+    ['11–13 years','14–16 years','17–18 years','19 years and older']
+  ]
+],
+
+/* 2 */
+
+[
+  [
+    'Как вы оцениваете четкость своего зрения?',
+    'Көру айқындығын қалай бағалайсыз?',
+    'How would you rate the clarity of your vision?'
+  ],
+
+  [
+    ['Очень хорошая','Хорошая','Средняя','Плохая','Очень плохая'],
+
+    ['Өте жақсы','Жақсы','Орташа','Нашар','Өте нашар'],
+
+    ['Very good','Good','Fair','Poor','Very poor']
+  ]
+],
+
+/* 3 */
+
+[
+  [
+    'Диагностировал ли врач у вас заболевание глаз или нарушение зрения?',
+    'Дәрігер көз ауруын немесе көру бұзылысын анықтады ма?',
+    'Has a doctor diagnosed an eye disease or vision disorder?'
+  ],
+
+  Y
+],
+
+/* 4 — МНОЖЕСТВЕННЫЙ ВЫБОР */
+
+[
+  [
+    'Какие нарушения зрения или заболевания глаз у вас диагностированы?',
+    'Қандай көз аурулары немесе көру бұзылыстары анықталған?',
+    'Which vision disorders or eye diseases have you been diagnosed with?'
+  ],
+
+  [
+    [
+      'Близорукость',
+      'Дальнозоркость',
+      'Астигматизм',
+      'Катаракта',
+      'Глаукома',
+      'Синдром сухого глаза',
+      'Другое',
+      'Не знаю диагноз',
+      'Диагноза нет'
+    ],
+
+    [
+      'Миопия',
+      'Гиперметропия',
+      'Астигматизм',
+      'Катаракта',
+      'Глаукома',
+      'Құрғақ көз синдромы',
+      'Басқа',
+      'Диагнозды білмеймін',
+      'Диагноз жоқ'
+    ],
+
+    [
+      'Myopia',
+      'Hyperopia',
+      'Astigmatism',
+      'Cataract',
+      'Glaucoma',
+      'Dry eye syndrome',
+      'Other',
+      'Unknown diagnosis',
+      'No diagnosis'
+    ]
+  ]
+],
+
+/* 5 */
+
+[
+  [
+    'Используете ли вы средства коррекции зрения?',
+    'Көруді түзету құралдарын қолданасыз ба?',
+    'Do you use vision correction?'
+  ],
+
+  [
+    ['Очки','Контактные линзы','Очки и линзы','Нет'],
+
+    ['Көзілдірік','Жанаспалы линзалар','Екеуі де','Жоқ'],
+
+    ['Glasses','Contact lenses','Both','Neither']
+  ]
+],
+
+/* 6 */
+
+[
+  [
+    'Сколько часов в день вы обычно проводите перед экранами?',
+    'Күніне экран алдында әдетте қанша сағат өткізесіз?',
+    'How many hours per day do you usually spend using screens?'
+  ],
+
+  [
+    [
+      'Менее 2 часов',
+      '2–4 часа',
+      'Более 4, до 6 часов',
+      'Более 6 часов'
+    ],
+
+    [
+      '2 сағаттан аз',
+      '2–4 сағат',
+      '4 сағаттан артық, 6 сағатқа дейін',
+      '6 сағаттан артық'
+    ],
+
+    [
+      'Under 2 hours',
+      '2–4 hours',
+      'Over 4, up to 6 hours',
+      'Over 6 hours'
+    ]
+  ]
+],
+
+/* 7 */
+
+[
+  [
+    'Какое устройство вы используете чаще всего?',
+    'Қай құрылғыны жиі қолданасыз?',
+    'Which device do you use most often?'
+  ],
+
+  [
+    [
+      'Смартфон',
+      'Ноутбук или компьютер',
+      'Планшет',
+      'Телевизор',
+      'Не использую'
+    ],
+
+    [
+      'Смартфон',
+      'Ноутбук немесе компьютер',
+      'Планшет',
+      'Теледидар',
+      'Қолданбаймын'
+    ],
+
+    [
+      'Smartphone',
+      'Laptop or computer',
+      'Tablet',
+      'Television',
+      'None'
+    ]
+  ]
+],
+
+/* 8 */
+
+[
+  [
+    'Как часто вы используете экран при выключенном освещении?',
+    'Жарық өшірулі кезде экранды қаншалықты жиі қолданасыз?',
+    'How often do you use a screen with the lights off?'
+  ],
+
+  F
+],
+
+/* 9 */
+
+[
+  [
+    'Как долго вы обычно работаете с экраном без перерыва?',
+    'Экранмен үзіліссіз әдетте қанша уақыт жұмыс істейсіз?',
+    'How long do you usually use a screen without a break?'
+  ],
+
+  [
+    [
+      'Менее 20 минут',
+      '20–60 минут',
+      'Более 60, до 120 минут',
+      'Более 120 минут',
+      'Не использую экран'
+    ],
+
+    [
+      '20 минуттан аз',
+      '20–60 минут',
+      '60 минуттан артық, 120 минутқа дейін',
+      '120 минуттан артық',
+      'Экран қолданбаймын'
+    ],
+
+    [
+      'Under 20 minutes',
+      '20–60 minutes',
+      'Over 60, up to 120 minutes',
+      'Over 120 minutes',
+      'No screen use'
+    ]
+  ]
+],
+
+/* 10 */
+
+[
+  [
+    'Как часто вы увеличиваете размер текста, чтобы легче читать?',
+    'Оқуды жеңілдету үшін мәтін өлшемін қаншалықты жиі үлкейтесіз?',
+    'How often do you increase text size to read more easily?'
+  ],
+
+  F
+],
+
+/* 11 */
+
+[
+  [
+    'Как часто вам трудно различать предметы вдали?',
+    'Алыстағы заттарды ажырату қаншалықты жиі қиын болады?',
+    'How often do you have difficulty seeing distant objects?'
+  ],
+
+  F
+],
+
+/* 12 */
+
+[
+  [
+    'Как часто вам трудно читать текст вблизи?',
+    'Жақындағы мәтінді оқу қаншалықты жиі қиын болады?',
+    'How often do you have difficulty reading nearby text?'
+  ],
+
+  F
+],
+
+/* 13 */
+
+[
+  [
+    'Как часто за последние 7 дней вы ощущали усталость глаз?',
+    'Соңғы 7 күнде көзіңіз қаншалықты жиі шаршады?',
+    'How often have your eyes felt tired in the past 7 days?'
+  ],
+
+  F
+],
+
+/* 14 */
+
+[
+  [
+    'Как часто за последние 7 дней вы ощущали сухость или жжение в глазах?',
+    'Соңғы 7 күнде көздің құрғауы немесе ашуы қаншалықты жиі болды?',
+    'How often have you experienced dry or burning eyes in the past 7 days?'
+  ],
+
+  F
+],
+
+/* 15 */
+
+[
+  [
+    'Как часто яркий свет вызывает у вас дискомфорт?',
+    'Жарық сәуле қаншалықты жиі жайсыздық тудырады?',
+    'How often does bright light cause discomfort?'
+  ],
+
+  F
+],
+
+/* 16 */
+
+[
+  [
+    'Сколько часов вы обычно спите за сутки?',
+    'Тәулігіне әдетте қанша сағат ұйықтайсыз?',
+    'How many hours do you usually sleep per day?'
+  ],
+
+  [
+    [
+      'Менее 6 часов',
+      '6–8 часов',
+      'Более 8, до 10 часов',
+      'Более 10 часов'
+    ],
+
+    [
+      '6 сағаттан аз',
+      '6–8 сағат',
+      '8 сағаттан артық, 10 сағатқа дейін',
+      '10 сағаттан артық'
+    ],
+
+    [
+      'Under 6 hours',
+      '6–8 hours',
+      'Over 8, up to 10 hours',
+      'Over 10 hours'
+    ]
+  ]
+],
+
+/* 17 */
+
+[
+  [
+    'Сколько времени вы обычно проводите на открытом воздухе днем?',
+    'Күндіз ашық ауада әдетте қанша уақыт өткізесіз?',
+    'How much time do you usually spend outdoors during daylight?'
+  ],
+
+  [
+    [
+      'Менее 30 минут',
+      '30–60 минут',
+      'Более 60, до 120 минут',
+      'Более 120 минут'
+    ],
+
+    [
+      '30 минуттан аз',
+      '30–60 минут',
+      '60 минуттан артық, 120 минутқа дейін',
+      '120 минуттан артық'
+    ],
+
+    [
+      'Under 30 minutes',
+      '30–60 minutes',
+      'Over 60, up to 120 minutes',
+      'Over 120 minutes'
+    ]
+  ]
+],
+
+/* 18 */
+
+[
+  [
+    'Когда вы последний раз проверяли зрение у специалиста?',
+    'Көру қабілетіңізді маманға соңғы рет қашан тексерттіңіз?',
+    'When did you last have your vision checked by a professional?'
+  ],
+
+  [
+    [
+      'Менее года назад',
+      '1–2 года назад',
+      'Более 2 лет назад',
+      'Никогда',
+      'Не помню'
+    ],
+
+    [
+      'Бір жылдан аз уақыт бұрын',
+      '1–2 жыл бұрын',
+      '2 жылдан астам бұрын',
+      'Ешқашан',
+      'Есімде жоқ'
+    ],
+
+    [
+      'Less than a year ago',
+      '1–2 years ago',
+      'More than 2 years ago',
+      'Never',
+      'Cannot remember'
+    ]
+  ]
+],
+
+/* 19 */
+
+[
+  [
+    'Как часто проблемы со зрением мешают вашей учебе, работе или повседневной жизни?',
+    'Көру мәселелері оқуға, жұмысқа немесе күнделікті өмірге қаншалықты жиі кедергі келтіреді?',
+    'How often do vision problems interfere with study, work or daily life?'
+  ],
+
+  F
+],
+
+/* 20 */
+
+[
+  [
+    'Хотели бы вы больше узнать о здоровье глаз?',
+    'Көз денсаулығы туралы көбірек білгіңіз келе ме?',
+    'Would you like to learn more about eye health?'
+  ],
+
+  Y
+]
+
+];
+
+/* ========================================
+   ПЕРЕВОДЫ ВСЕГО САЙТА
+======================================== */
+
+const words={
+
+  logo:[
+    'ИССЛЕДОВАНИЕ ЗРЕНИЯ',
+    'КӨРУДІ ЗЕРТТЕУ',
+    'VISION RESEARCH'
+  ],
+
+  vision:[
+    'ЗРЕНИЕ / 03',
+    'КӨРУ / 03',
+    'VISION / 03'
+  ],
+
+  optical:[
+    'ОПТИКА',
+    'ОПТИКА',
+    'OPTICAL FIELD'
+  ],
+
+  tag:[
+    'ИССЛЕДОВАНИЕ ПРОБЛЕМ СО ЗРЕНИЕМ',
+    'КӨРУ ҚАБІЛЕТІНІҢ БҰЗЫЛЫСТАРЫН ЗЕРТТЕУ',
+    'RESEARCH ON VISION PROBLEMS'
+  ],
+
+  head:[
+    'ПОСМОТРИ НА МИР',
+    'ӘЛЕМГЕ',
+    'SEE THE WORLD'
+  ],
+
+  accent:[
+    'ИНАЧЕ.',
+    'БАСҚАША ҚАРА.',
+    'DIFFERENTLY.'
+  ],
+
+  intro:[
+    'Как повседневные привычки связаны с нашим зрением? Стань частью научного исследования.',
+    'Күнделікті әдеттер көру қабілетімен қалай байланысты? Ғылыми зерттеуге қатыс.',
+    'How are daily habits related to vision? Take part in our research.'
+  ],
+
+  start:[
+    'Пройти опрос ↗',
+    'Сауалнамаға қатысу ↗',
+    'Take the survey ↗'
+  ],
+
+  more:[
+    'Подробнее',
+    'Толығырақ',
+    'Learn more'
+  ],
+
+  mission:[
+    'НАУКА · ЗРЕНИЕ · БУДУЩЕЕ',
+    'ҒЫЛЫМ · КӨРУ · БОЛАШАҚ',
+    'SCIENCE · VISION · FUTURE'
+  ],
+
+  scroll:[
+    'ЛИСТАЙ ВНИЗ',
+    'ТӨМЕН ҚАРАЙ',
+    'SCROLL DOWN'
+  ],
+
+  about:[
+    'О ПРОЕКТЕ',
+    'ЖОБА ТУРАЛЫ',
+    'ABOUT'
+  ],
+
+  aboutTitle:[
+    'Будущее начинается с твоего взгляда.',
+    'Болашақ сенің көзқарасыңнан басталады.',
+    'The future begins with your vision.'
+  ],
+
+  aboutText:[
+    'Мы исследуем состояние зрения, цифровые привычки, зрительные симптомы и условия учебы и работы среди людей разных возрастов.',
+    'Әртүрлі жас топтарындағы көру қабілетін, цифрлық әдеттерді, белгілерді және оқу мен жұмыс жағдайларын зерттейміз.',
+    'We study vision, digital habits, visual symptoms and learning and working conditions across age groups.'
+  ],
+
+  questions:[
+    'Вопросов',
+    'Сұрақ',
+    'Questions'
+  ],
+
+  languages:[
+    'Языка',
+    'Тіл',
+    'Languages'
+  ],
+
+  groups:[
+    'Возрастные группы',
+    'Жас топтары',
+    'Age groups'
+  ],
+
+  focus:[
+    'В ФОКУСЕ ИССЛЕДОВАНИЯ',
+    'ЗЕРТТЕУ НАЗАРЫНДА',
+    'RESEARCH FOCUS'
+  ],
+
+  screen:[
+    'Экранное время',
+    'Экран уақыты',
+    'Screen time'
+  ],
+
+  health:[
+    'Здоровье глаз',
+    'Көз денсаулығы',
+    'Eye health'
+  ],
+
+  habits:[
+    'Привычки',
+    'Әдеттер',
+    'Habits'
+  ],
+
+  prevention:[
+    'Профилактика',
+    'Алдын алу',
+    'Prevention'
+  ],
+
+  survey:[
+    'АНКЕТА',
+    'САУАЛНАМА',
+    'SURVEY'
+  ],
+
+  surveyTitle:[
+    'Твой взгляд. Твой вклад.',
+    'Сенің көзқарасың. Сенің үлесің.',
+    'Your vision. Your contribution.'
+  ],
+
+  notice:[
+    'Демонстрационная версия. Используйте вымышленные ответы, а не реальные сведения о здоровье.',
+    'Сынақ нұсқасы. Денсаулық туралы нақты мәліметтердің орнына ойдан шығарылған жауаптарды пайдаланыңыз.',
+    'Demo version. Use fictional answers instead of actual health information.'
+  ],
+
+  consentTag:[
+    'ИНФОРМИРОВАННОЕ СОГЛАСИЕ',
+    'АҚПАРАТТАНДЫРЫЛҒАН КЕЛІСІМ',
+    'INFORMED CONSENT'
+  ],
+
+  consentTitle:[
+    'Прежде чем начать.',
+    'Бастамас бұрын.',
+    'Before you begin.'
+  ],
+
+  consentText:[
+    'Цель исследования — изучение зрения и связанных с ним привычек. Анкета содержит 20 вопросов и не является медицинской диагностикой.',
+    'Зерттеудің мақсаты — көру қабілеті мен оған байланысты әдеттерді зерттеу. Сауалнама 20 сұрақтан тұрады және медициналық диагностика емес.',
+    'The study explores vision and related habits. The questionnaire contains 20 questions and is not a medical diagnosis.'
+  ],
+
+  privacyTitle:[
+    'Конфиденциальность',
+    'Құпиялылық',
+    'Confidentiality'
+  ],
+
+  privacyText:[
+    'Анкета не запрашивает имя, фамилию, телефон или адрес. Тестовые ответы сохраняются в локальном хранилище браузера. Общая база данных не подключена. Результаты представлены в обобщенном виде.',
+    'Сауалнама аты-жөніңізді, телефон нөміріңізді немесе мекенжайыңызды сұрамайды. Сынақ жауаптары браузердің жергілікті жадында сақталады. Ортақ дерекқор қосылмаған. Нәтижелер жинақталған түрде көрсетіледі.',
+    'The survey does not request your name, phone number or address. Test responses are stored in your browser’s local storage. No shared database is connected. Results are presented in aggregate.'
+  ],
+
+  voluntary:[
+    'Участие добровольное. До отправки можно отказаться от участия. После отправки редактирование через интерфейс недоступно.',
+    'Қатысу ерікті. Жібермес бұрын қатысудан бас тарта аласыз. Жіберілген жауаптарды интерфейс арқылы өзгерту мүмкін емес.',
+    'Participation is voluntary. You may withdraw before submission. Submitted answers cannot be edited through the interface.'
+  ],
+
+  minor:[
+    'Для участников младше 18 лет необходимо разрешение родителя или законного представителя.',
+    '18 жасқа толмаған қатысушыларға ата-анасының немесе заңды өкілінің рұқсаты қажет.',
+    'Participants under 18 need permission from a parent or legal guardian.'
+  ],
+
+  consentCheck:[
+    'Я добровольно соглашаюсь участвовать и подтверждаю наличие разрешения законного представителя, если мне нет 18 лет.',
+    'Мен ерікті түрде қатысуға келісемін және 18 жасқа толмаған жағдайда заңды өкілімнің рұқсаты бар екенін растаймын.',
+    'I voluntarily agree to participate and confirm guardian permission if I am under 18.'
+  ],
+
+  privacyCheck:[
+    'Я ознакомился(-ась) с условиями конфиденциальности.',
+    'Мен құпиялылық шарттарымен таныстым.',
+    'I have read the confidentiality information.'
+  ],
+
+  begin:[
+    'Начать опрос →',
+    'Сауалнаманы бастау →',
+    'Start survey →'
+  ],
+
+  hint:[
+    'Подтвердите оба пункта, чтобы продолжить.',
+    'Жалғастыру үшін екі тармақты растаңыз.',
+    'Confirm both statements to continue.'
+  ],
+
+  stats:[
+    'АНАЛИТИКА',
+    'ТАЛДАУ',
+    'ANALYTICS'
+  ],
+
+  statsTitle:[
+    'Зрение в цифрах.',
+    'Көру қабілеті сандармен.',
+    'Vision in numbers.'
+  ],
+
+  lockedTitle:[
+    'Статистика закрыта',
+    'Статистика жабық',
+    'Statistics are locked'
+  ],
+
+  lockedText:[
+    'Завершите и отправьте анкету, чтобы открыть результаты.',
+    'Нәтижелерді көру үшін сауалнаманы аяқтап, жіберіңіз.',
+    'Complete and submit the survey to unlock the results.'
+  ],
+
+  demo:[
+    'Демонстрационные данные: 60 вымышленных анкет и ваш тестовый ответ. Это не реальные результаты исследования.',
+    'Сынақ деректері: 60 ойдан шығарылған сауалнама және сіздің сынақ жауабыңыз. Бұл нақты зерттеу нәтижелері емес.',
+    'Demo data: 60 fictional responses and your test response. These are not actual research results.'
+  ]
+
+};
+
+/* ========================================
+   ДЕМОНСТРАЦИОННЫЕ АНКЕТЫ
+======================================== */
+
+const demo=Array.from(
+
+  {length:60},
+
+  (_,i)=>Object.fromEntries(
+
+    q.map((item,j)=>[
+
+      j,
+
+      j===3
+
+        ?[(i+j)%9]
+
+        :(i*(j+1)+Math.floor(i/7)+j)
+
+          %item[1][0].length
+
+    ])
+
+  )
+
+);
+
+/* ========================================
+   ЛОКАЛЬНОЕ ХРАНИЛИЩЕ
+======================================== */
+
+function save(key,value){
+
+  try{
+
+    localStorage.setItem(key,value);
+
+    return true;
+
+  }catch(error){
+
+    return false;
 
   }
 
+}
 
-  /* ДВИЖЕНИЕ ГЛАЗА ЗА КУРСОРОМ */
+function read(key){
 
-  const hero=document.getElementById('hero');
+  try{
 
-  const core=
-    document.getElementById('futureCore');
+    return localStorage.getItem(key);
 
-  hero.addEventListener('pointermove',event=>{
+  }catch(error){
 
-    if(matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches)return;
+    return null;
 
-    if(event.pointerType==='touch')return;
+  }
 
-    const box=hero.getBoundingClientRect();
+}
 
-    const x=
-      (event.clientX-box.left)/box.width-.5;
+/* ПРОВЕРКА АНКЕТЫ */
 
-    const y=
-      (event.clientY-box.top)/box.height-.5;
+function validResponse(response){
 
-    core.style.transform=
+  if(!response || typeof response!=='object'){
 
-      `translate(${x*20}px,${y*20}px)`;
+    return false;
+
+  }
+
+  return q.every((item,i)=>{
+
+    const value=response[i];
+
+    const limit=item[1][0].length;
+
+    if(i===3){
+
+      return Array.isArray(value)
+
+        &&value.length>0
+
+        &&value.every(v=>
+
+          Number.isInteger(v)
+
+          &&v>=0
+
+          &&v<limit
+
+        )
+
+        &&new Set(value).size===value.length
+
+        &&(
+
+          !value.some(v=>v>=7)
+
+          ||value.length===1
+
+        );
+
+    }
+
+    return Number.isInteger(value)
+
+      &&value>=0
+
+      &&value<limit;
 
   });
 
-  hero.addEventListener('pointerleave',()=>{
+}
 
-    core.style.transform='translate(0,0)';
+/* ВОССТАНОВЛЕНИЕ ОТПРАВЛЕННОЙ АНКЕТЫ */
+
+function restoreResponse(){
+
+  try{
+
+    const saved=JSON.parse(
+
+      read(STORAGE_KEY)||'null'
+
+    );
+
+    if(saved&&validResponse(saved.response)){
+
+      records=[saved.response];
+
+      done=true;
+
+      started=true;
+
+      confirming=false;
+
+      withdrawing=false;
+
+      answers={};
+
+      return true;
+
+    }
+
+  }catch(error){}
+
+  return false;
+
+}
+
+restoreResponse();
+
+/* ========================================
+   ПЛАВНАЯ ПРОКРУТКА
+======================================== */
+
+function go(id){
+
+  const nav=root.querySelector('.nav');
+
+  const offset=
+
+    getComputedStyle(nav).position==='sticky'
+
+      ?nav.offsetHeight+12
+
+      :12;
+
+  const top=
+
+    $(id).getBoundingClientRect().top
+
+    +window.scrollY
+
+    -offset;
+
+  window.scrollTo({
+
+    top:top,
+
+    behavior:reduced.matches
+
+      ?'auto'
+
+      :'smooth'
 
   });
 
+}
 
-  /* УБИРАЕМ ССЫЛКУ НА СТАРУЮ ФОТОГРАФИЮ */
+/* ========================================
+   СОГЛАСИЕ
+======================================== */
 
-  const credit=document.querySelector(
-    '[data-t="photoCredit"]'
+function consent(){
+
+  $('eBegin').disabled=!(
+
+    $('eConsentCheck').checked
+
+    &&
+
+    $('ePrivacyCheck').checked
+
   );
 
-  if(credit){
+}
 
-    const paragraph=credit.closest('p');
+$('eConsentCheck').onchange=consent;
 
-    if(paragraph){
+$('ePrivacyCheck').onchange=consent;
 
-      paragraph.remove();
+$('eBegin').onclick=()=>{
 
-    }else{
+  if(done)return;
 
-      credit.remove();
+  if(
+
+    !$('eConsentCheck').checked
+
+    ||
+
+    !$('ePrivacyCheck').checked
+
+  )return;
+
+  if(restoreResponse()){
+
+    render();
+
+    stats();
+
+    go('eQuiz');
+
+    return;
+
+  }
+
+  started=true;
+
+  render();
+
+  go('eQuiz');
+
+};
+
+/* ========================================
+   ОТОБРАЖЕНИЕ АНКЕТЫ
+======================================== */
+
+function render(anim=true){
+
+  const b=$('eQuiz');
+
+  $('eConsent').hidden=started||done;
+
+  b.hidden=!started&&!done;
+
+  /* СПАСИБО ЗА УЧАСТИЕ */
+
+  if(done){
+
+    b.innerHTML=`
+
+      <div class="success">
+
+        <small>20 / 20 · 100%</small>
+
+        <div class="bar" style="margin:14px 0">
+
+          <div class="fill"
+            style="width:100%"></div>
+
+        </div>
+
+        <div class="successIcon"
+          aria-hidden="true">✓</div>
+
+        <h2 class="gradient">
+
+          ${tr(
+
+            'СПАСИБО ЗА УЧАСТИЕ!',
+
+            'ҚАТЫСҚАНЫҢЫЗҒА РАҚМЕТ!',
+
+            'THANK YOU FOR PARTICIPATING!'
+
+          )}
+
+        </h2>
+
+        <p>
+
+          ${tr(
+
+            'Твой вклад важен для нашего научного проекта.',
+
+            'Сенің үлесің ғылыми жобамыз үшін маңызды.',
+
+            'Your contribution matters to our research project.'
+
+          )}
+
+        </p>
+
+        <div class="privacy">
+
+          ${tr(
+
+            'Тестовые ответы приняты. Изменить их через интерфейс больше нельзя.',
+
+            'Сынақ жауаптары қабылданды. Оларды интерфейс арқылы өзгерту мүмкін емес.',
+
+            'Test responses accepted. Editing is no longer available through the interface.'
+
+          )}
+
+        </div>
+
+        <button id="eView" class="primary">
+
+          ${tr(
+
+            'Посмотреть статистику ↓',
+
+            'Статистиканы көру ↓',
+
+            'View statistics ↓'
+
+          )}
+
+        </button>
+
+      </div>
+
+    `;
+
+    $('eView').onclick=()=>go('eStats');
+
+    return;
+
+  }
+
+  /* ДО СОГЛАСИЯ */
+
+  if(!started){
+
+    b.innerHTML='';
+
+    return;
+
+  }
+
+  /* ПОДТВЕРЖДЕНИЕ ОТПРАВКИ ИЛИ ОТКАЗА */
+
+  if(confirming||withdrawing){
+
+    b.innerHTML=`
+
+      <small>
+
+        ${tr(
+
+          'ПОДТВЕРЖДЕНИЕ',
+
+          'РАСТАУ',
+
+          'CONFIRMATION'
+
+        )}
+
+      </small>
+
+      <h3>
+
+        ${withdrawing
+
+          ?tr(
+
+            'Отказаться от участия?',
+
+            'Қатысудан бас тартасыз ба?',
+
+            'Withdraw from the survey?'
+
+          )
+
+          :tr(
+
+            'Отправить ответы?',
+
+            'Жауаптарды жібересіз бе?',
+
+            'Submit answers?'
+
+          )
+
+        }
+
+      </h3>
+
+      <p>
+
+        ${withdrawing
+
+          ?tr(
+
+            'Незавершенные ответы будут удалены.',
+
+            'Аяқталмаған жауаптар жойылады.',
+
+            'Unfinished answers will be deleted.'
+
+          )
+
+          :tr(
+
+            'После отправки изменить ответы или повторно пройти опрос через обычный интерфейс этого браузера будет нельзя.',
+
+            'Жібергеннен кейін осы браузердің қалыпты интерфейсі арқылы жауаптарды өзгерту немесе сауалнаманы қайта өту мүмкін болмайды.',
+
+            'After submission, you cannot edit answers or retake the survey through this browser’s normal interface.'
+
+          )
+
+        }
+
+      </p>
+
+      <div class="flex">
+
+        <button id="eCancel">
+
+          ${tr(
+
+            'Вернуться',
+
+            'Оралу',
+
+            'Go back'
+
+          )}
+
+        </button>
+
+        <button id="eSubmit" class="primary">
+
+          ${withdrawing
+
+            ?tr(
+
+              'Отказаться',
+
+              'Бас тарту',
+
+              'Withdraw'
+
+            )
+
+            :tr(
+
+              'Подтвердить и отправить',
+
+              'Растау және жіберу',
+
+              'Confirm and submit'
+
+            )
+
+          }
+
+        </button>
+
+      </div>
+
+      <p id="eSaveError" role="alert"></p>
+
+    `;
+
+    $('eCancel').onclick=()=>{
+
+      confirming=false;
+
+      withdrawing=false;
+
+      render();
+
+    };
+
+    $('eSubmit').onclick=()=>{
+
+      if(done||!started)return;
+
+      /* ОТКАЗ ОТ УЧАСТИЯ */
+
+      if(withdrawing){
+
+        answers={};
+
+        step=0;
+
+        started=false;
+
+        withdrawing=false;
+
+        confirming=false;
+
+        $('eConsentCheck').checked=false;
+
+        $('ePrivacyCheck').checked=false;
+
+        consent();
+
+        render();
+
+        go('eConsent');
+
+        return;
+
+      }
+
+      /* ОТПРАВКА АНКЕТЫ */
+
+      if(!validResponse(answers))return;
+
+      if(restoreResponse()){
+
+        render();
+
+        stats();
+
+        go('eQuiz');
+
+        return;
+
+      }
+
+      const response=JSON.parse(
+
+        JSON.stringify(answers)
+
+      );
+
+      const saved=save(
+
+        STORAGE_KEY,
+
+        JSON.stringify({
+
+          response:response,
+
+          consent:true,
+
+          privacyAcknowledged:true,
+
+          submittedAt:new Date().toISOString()
+
+        })
+
+      );
+
+      if(!saved){
+
+        $('eSaveError').textContent=tr(
+
+          'Не удалось сохранить ответы в браузере. Проверьте настройки хранилища. Анкета не отправлена.',
+
+          'Жауаптарды браузерде сақтау мүмкін болмады. Сақтау баптауларын тексеріңіз. Сауалнама жіберілген жоқ.',
+
+          'Could not save your answers in the browser. Check your storage settings. The questionnaire has not been submitted.'
+
+        );
+
+        return;
+
+      }
+
+      records=[response];
+
+      answers={};
+
+      done=true;
+
+      confirming=false;
+
+      render();
+
+      stats();
+
+      go('eQuiz');
+
+    };
+
+    return;
+
+  }
+
+  /* ПРОГРЕСС ОПРОСА */
+
+  const p=Object.keys(answers).length*5;
+
+  b.innerHTML=`
+
+    <div class="flex">
+
+      <small>
+
+        ${tr(
+
+          'ВОПРОС',
+
+          'СҰРАҚ',
+
+          'QUESTION'
+
+        )}
+
+        ${String(step+1).padStart(2,'0')} / 20
+
+      </small>
+
+      <b class="accent">${p}%</b>
+
+    </div>
+
+    <div class="bar"
+
+      style="margin:15px 0"
+
+      role="progressbar"
+
+      aria-label="${tr(
+
+        'Прогресс',
+
+        'Орындалуы',
+
+        'Progress'
+
+      )}"
+
+      aria-valuemin="0"
+
+      aria-valuemax="100"
+
+      aria-valuenow="${p}">
+
+      <div class="fill"
+
+        style="width:${p}%"></div>
+
+    </div>
+
+    <div style="${
+
+      anim?'animation:eyeappear .45s both':''
+
+    }">
+
+      <h3 id="eQuestionTitle" tabindex="-1">
+
+        ${q[step][0][lang]}
+
+      </h3>
+
+      ${step===3?`
+
+        <p>
+
+          ${tr(
+
+            'Можно выбрать несколько ответов',
+
+            'Бірнеше жауап таңдауға болады',
+
+            'Select multiple answers'
+
+          )}
+
+        </p>
+
+      `:''}
+
+      <div id="eOptions"></div>
+
+    </div>
+
+    <div class="flex" style="margin-top:23px">
+
+      <button id="eBack"
+
+        ${step===0?'disabled':''}>
+
+        ← ${tr('Назад','Артқа','Back')}
+
+      </button>
+
+      <button id="eNext"
+
+        class="primary"
+
+        ${answers[step]===undefined?'disabled':''}>
+
+        ${step===19
+
+          ?tr('Завершить','Аяқтау','Finish')
+
+          :tr('Далее','Келесі','Next')
+
+        } →
+
+      </button>
+
+    </div>
+
+    <button id="eWithdraw"
+
+      style="margin-top:18px;font-size:.8em">
+
+      ${tr(
+
+        'Отказаться от участия',
+
+        'Қатысудан бас тарту',
+
+        'Withdraw'
+
+      )}
+
+    </button>
+
+  `;
+
+  /* ВАРИАНТЫ ОТВЕТОВ */
+
+  q[step][1][lang].forEach((opt,i)=>{
+
+    const selected=step===3
+
+      ?(answers[step]||[]).includes(i)
+
+      :answers[step]===i;
+
+    const el=document.createElement('button');
+
+    el.className='option'+
+
+      (selected?' chosen':'');
+
+    el.textContent=
+
+      (selected?'✓  ':step===3?'□  ':'○  ')
+
+      +opt;
+
+    el.setAttribute(
+
+      'aria-pressed',
+
+      String(selected)
+
+    );
+
+    el.onclick=()=>{
+
+      if(done||!started)return;
+
+      /* МНОЖЕСТВЕННЫЙ ВЫБОР */
+
+      if(step===3){
+
+        let a=answers[step]||[];
+
+        a=a.includes(i)
+
+          ?a.filter(v=>v!==i)
+
+          :i>=7
+
+            ?[i]
+
+            :[...a.filter(v=>v<7),i];
+
+        if(a.length){
+
+          answers[step]=a;
+
+        }else{
+
+          delete answers[step];
+
+        }
+
+      }else{
+
+        answers[step]=i;
+
+      }
+
+      render(false);
+
+      $('eOptions').children[i].focus({
+
+        preventScroll:true
+
+      });
+
+    };
+
+    $('eOptions').appendChild(el);
+
+  });
+
+  /* ПРЕДЫДУЩИЙ ВОПРОС */
+
+  $('eBack').onclick=()=>{
+
+    if(!done&&step>0){
+
+      step--;
+
+      render();
+
+      $('eQuestionTitle').focus({
+
+        preventScroll:true
+
+      });
+
+      go('eQuiz');
+
+    }
+
+  };
+
+  /* СЛЕДУЮЩИЙ ВОПРОС */
+
+  $('eNext').onclick=()=>{
+
+    if(done||answers[step]===undefined)return;
+
+    if(step<19){
+
+      step++;
+
+      render();
+
+      $('eQuestionTitle').focus({
+
+        preventScroll:true
+
+      });
+
+      go('eQuiz');
+
+    }else if(validResponse(answers)){
+
+      confirming=true;
+
+      render();
+
+      go('eQuiz');
+
+    }
+
+  };
+
+  /* ОТКАЗ ОТ УЧАСТИЯ */
+
+  $('eWithdraw').onclick=()=>{
+
+    withdrawing=true;
+
+    render();
+
+    go('eQuiz');
+
+  };
+
+}
+
+/* ========================================
+   ЦВЕТА ДИАГРАММ
+======================================== */
+
+const colors=[
+
+  '#3f9ee3',
+
+  '#8b70d6',
+
+  '#38b9b3',
+
+  '#586fd6',
+
+  '#bd80db',
+
+  '#d3a451',
+
+  '#80a2b8',
+
+  '#c0759a',
+
+  '#798bb1'
+
+];
+
+/* ========================================
+   СТАТИСТИКА
+======================================== */
+
+function stats(){
+
+  $('eLocked').hidden=done;
+
+  $('eOpen').hidden=!done;
+
+  const b=$('eResults');
+
+  /* СКРЫВАЕМ ВСЕ РЕЗУЛЬТАТЫ ДО ОТПРАВКИ */
+
+  if(!done){
+
+    b.innerHTML='';
+
+    return;
+
+  }
+
+  const all=[...demo,...records];
+
+  const data=all.filter(r=>
+
+    age==='all'
+
+    ||
+
+    r[0]===Number(age)
+
+  );
+
+  b.innerHTML=`
+
+    <div class="panel">
+
+      <div class="flex">
+
+        <small>
+
+          ${tr(
+
+            'ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ',
+
+            'СЫНАҚ ДЕРЕКТЕРІ',
+
+            'DEMO DATA'
+
+          )}
+
+        </small>
+
+        <span class="accent">◉</span>
+
+      </div>
+
+      <div class="gradient" style="
+
+        font-size:4.8em;
+
+        font-weight:350;
+
+        letter-spacing:-.06em;
+
+        line-height:1.2
+
+      ">
+
+        ${all.length}
+
+      </div>
+
+      <p>
+
+        ${tr(
+
+          'Всего тестовых анкет',
+
+          'Барлық сынақ сауалнамалары',
+
+          'Total test responses'
+
+        )}
+
+      </p>
+
+      <label for="eAge">
+
+        ${tr(
+
+          'Возрастная категория',
+
+          'Жас санаты',
+
+          'Age group'
+
+        )}
+
+      </label>
+
+      <select id="eAge"
+
+        style="width:100%;margin-top:8px">
+
+        <option value="all">
+
+          ${tr(
+
+            'Все возрасты',
+
+            'Барлық жас',
+
+            'All ages'
+
+          )}
+
+        </option>
+
+        ${q[0][1][lang].map((v,i)=>
+
+          `<option value="${i}">${v}</option>`
+
+        ).join('')}
+
+      </select>
+
+      <p>
+
+        ${tr(
+
+          'Анкет в выбранной группе',
+
+          'Таңдалған топтағы сауалнамалар',
+
+          'Responses in selected group'
+
+        )}: ${data.length}
+
+      </p>
+
+      <div class="flex">
+
+        <button id="eBars"
+
+          class="${chart==='bar'?'active':''}">
+
+          ${tr(
+
+            'Столбчатые',
+
+            'Бағандық',
+
+            'Bars'
+
+          )}
+
+        </button>
+
+        <button id="ePies"
+
+          class="${chart==='pie'?'active':''}">
+
+          ${tr(
+
+            'Круговые',
+
+            'Дөңгелек',
+
+            'Pie charts'
+
+          )}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+
+  /* ФИЛЬТР ПО ВОЗРАСТУ */
+
+  $('eAge').value=age;
+
+  $('eAge').onchange=e=>{
+
+    age=e.target.value;
+
+    stats();
+
+  };
+
+  /* ПЕРЕКЛЮЧЕНИЕ ДИАГРАММ */
+
+  $('eBars').onclick=()=>{
+
+    chart='bar';
+
+    stats();
+
+  };
+
+  $('ePies').onclick=()=>{
+
+    chart='pie';
+
+    stats();
+
+  };
+
+  const rows=[[
+
+    tr('Вопрос','Сұрақ','Question'),
+
+    tr('Ответ','Жауап','Answer'),
+
+    tr('Количество','Саны','Count'),
+
+    tr('Процент','Пайыз','Percent')
+
+  ]];
+
+  /* РЕЗУЛЬТАТЫ ВСЕХ 20 ВОПРОСОВ */
+
+  q.forEach((item,i)=>{
+
+    const c=document.createElement('div');
+
+    c.className='panel';
+
+    c.innerHTML=`
+
+      <small>
+
+        ${String(i+1).padStart(2,'0')} / 20
+
+      </small>
+
+      <h3>${item[0][lang]}</h3>
+
+    `;
+
+    const counts=item[1][lang].map((_,j)=>
+
+      data.filter(r=>
+
+        i===3
+
+          ?r[i].includes(j)
+
+          :r[i]===j
+
+      ).length
+
+    );
+
+    /* КРУГОВЫЕ ДИАГРАММЫ */
+
+    if(chart==='pie'&&i!==3&&data.length){
+
+      let at=0;
+
+      const stops=counts.map((n,j)=>{
+
+        const prev=at;
+
+        at+=100*n/data.length;
+
+        return `${colors[j]} ${prev}% ${at}%`;
+
+      });
+
+      c.insertAdjacentHTML('beforeend',`
+
+        <div class="donut"
+
+          aria-hidden="true"
+
+          style="background:conic-gradient(
+
+            ${stops.join(',')}
+
+          )">
+
+          <div class="donutCenter">
+
+            ${data.length}
+
+          </div>
+
+        </div>
+
+      `);
+
+    }
+
+    /* ПОДСЧЕТ ПРОЦЕНТОВ */
+
+    item[1][lang].forEach((opt,j)=>{
+
+      const n=counts[j];
+
+      const p=data.length
+
+        ?100*n/data.length
+
+        :0;
+
+      rows.push([
+
+        item[0][lang],
+
+        opt,
+
+        n,
+
+        data.length?p.toFixed(1):''
+
+      ]);
+
+      c.insertAdjacentHTML('beforeend',`
+
+        <div class="statline">
+
+          <span>${opt}</span>
+
+          <span>
+
+            ${n} ·
+
+            ${data.length?p.toFixed(1)+'%':'—'}
+
+          </span>
+
+        </div>
+
+        <div class="bar" aria-hidden="true">
+
+          <div class="fill"
+
+            style="
+
+              width:${p}%;
+
+              background:${colors[j]}
+
+            ">
+
+          </div>
+
+        </div>
+
+      `);
+
+    });
+
+    if(i===3){
+
+      c.insertAdjacentHTML('beforeend',`
+
+        <p>
+
+          ${tr(
+
+            'Сумма процентов может превышать 100% при множественном выборе.',
+
+            'Бірнеше жауап таңдалса, пайыздар қосындысы 100%-дан асуы мүмкін.',
+
+            'Multiple selections may total more than 100%.'
+
+          )}
+
+        </p>
+
+      `);
+
+    }
+
+    b.appendChild(c);
+
+  });
+
+  /* ========================================
+     ЭКСПОРТ ДЛЯ EXCEL
+  ======================================== */
+
+  const ex=document.createElement('button');
+
+  ex.className='primary';
+
+  ex.textContent=tr(
+
+    'Таблица для Excel ↓',
+
+    'Excel кестесі ↓',
+
+    'Excel table ↓'
+
+  );
+
+  ex.onclick=()=>{
+
+    if(!done)return;
+
+    let area=b.querySelector('textarea');
+
+    if(!area){
+
+      area=document.createElement('textarea');
+
+      area.readOnly=true;
+
+      area.setAttribute(
+
+        'aria-label',
+
+        tr(
+
+          'Таблица статистики',
+
+          'Статистика кестесі',
+
+          'Statistics table'
+
+        )
+
+      );
+
+      area.style=`
+
+        display:block;
+
+        width:100%;
+
+        height:180px;
+
+        margin:15px 0;
+
+        padding:12px;
+
+        border:1px solid var(--line);
+
+        border-radius:8px;
+
+        background:var(--panel);
+
+        color:var(--fg);
+
+        font:inherit;
+
+      `;
+
+      b.appendChild(area);
+
+    }
+
+    area.value=rows.map(r=>
+
+      r.join('\t')
+
+    ).join('\n');
+
+    area.focus();
+
+    area.select();
+
+  };
+
+  b.appendChild(ex);
+
+  const note=document.createElement('p');
+
+  note.textContent=tr(
+
+    'Скопируйте таблицу в Excel.',
+
+    'Кестені Excel бағдарламасына көшіріңіз.',
+
+    'Copy the table into Excel.'
+
+  );
+
+  b.appendChild(note);
+
+  /* СКАЧИВАНИЕ CSV */
+
+  const download=document.createElement('button');
+
+  download.textContent=tr(
+
+    'Скачать CSV для Excel',
+
+    'Excel үшін CSV жүктеу',
+
+    'Download CSV for Excel'
+
+  );
+
+  download.onclick=()=>{
+
+    if(!done)return;
+
+    const csv='\uFEFF'+rows.map(row=>
+
+      row.map(value=>
+
+        '"'+String(value).replace(/"/g,'""')+'"'
+
+      ).join(';')
+
+    ).join('\r\n');
+
+    const blob=new Blob([csv],{
+
+      type:'text/csv;charset=utf-8'
+
+    });
+
+    const url=URL.createObjectURL(blob);
+
+    const a=document.createElement('a');
+
+    a.href=url;
+
+    a.download='eye-study-demo-statistics.csv';
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+    setTimeout(()=>{
+
+      URL.revokeObjectURL(url);
+
+    },1000);
+
+  };
+
+  b.appendChild(download);
+
+}
+
+/* ========================================
+   ПЕРЕКЛЮЧЕНИЕ ЯЗЫКОВ
+======================================== */
+
+function setLang(n){
+
+  if(![0,1,2].includes(n))n=0;
+
+  lang=n;
+
+  document.documentElement.lang=
+
+    ['ru','kk','en'][lang];
+
+  root.querySelectorAll('[data-t]')
+
+    .forEach(x=>{
+
+      const key=x.dataset.t;
+
+      if(words[key]){
+
+        x.textContent=words[key][lang];
+
+      }
+
+    });
+
+  root.querySelectorAll('[data-lang]')
+
+    .forEach(x=>{
+
+      const on=
+
+        Number(x.dataset.lang)===lang;
+
+      x.classList.toggle('active',on);
+
+      x.setAttribute(
+
+        'aria-pressed',
+
+        String(on)
+
+      );
+
+    });
+
+  $('eTheme').setAttribute(
+
+    'aria-label',
+
+    tr(
+
+      'Сменить тему',
+
+      'Тақырыпты ауыстыру',
+
+      'Switch theme'
+
+    )
+
+  );
+
+  $('eMinus').setAttribute(
+
+    'aria-label',
+
+    tr(
+
+      'Уменьшить текст',
+
+      'Мәтінді кішірейту',
+
+      'Decrease text size'
+
+    )
+
+  );
+
+  $('ePlus').setAttribute(
+
+    'aria-label',
+
+    tr(
+
+      'Увеличить текст',
+
+      'Мәтінді үлкейту',
+
+      'Increase text size'
+
+    )
+
+  );
+
+  $('eReset').setAttribute(
+
+    'aria-label',
+
+    tr(
+
+      'Обычный размер текста',
+
+      'Қалыпты мәтін өлшемі',
+
+      'Reset text size'
+
+    )
+
+  );
+
+  save('eye-future-language',String(lang));
+
+  render(false);
+
+  stats();
+
+}
+
+/* ========================================
+   МАСШТАБИРОВАНИЕ ВСЕГО ТЕКСТА
+======================================== */
+
+function setScale(n){
+
+  scale=Math.max(
+
+    100,
+
+    Math.min(200,n)
+
+  );
+
+  root.style.setProperty(
+
+    '--scale',
+
+    scale/100
+
+  );
+
+  root.classList.toggle(
+
+    'large',
+
+    scale>=120
+
+  );
+
+  $('eSize').textContent=scale+'%';
+
+  $('eMinus').disabled=scale<=100;
+
+  $('ePlus').disabled=scale>=200;
+
+  /* УВЕЛИЧЕНИЕ НАДПИСЕЙ ВОЗЛЕ ГЛАЗА */
+
+  [
+
+    'eVisionLabel',
+
+    'eOpticalLabel',
+
+    'eBrandLabel'
+
+  ].forEach(id=>{
+
+    $(id).setAttribute(
+
+      'font-size',
+
+      11*scale/100
+
+    );
+
+  });
+
+  save('eye-future-scale',String(scale));
+
+}
+
+$('eMinus').onclick=()=>{
+
+  setScale(scale-20);
+
+};
+
+$('ePlus').onclick=()=>{
+
+  setScale(scale+20);
+
+};
+
+$('eReset').onclick=()=>{
+
+  setScale(100);
+
+};
+
+/* ========================================
+   СВЕТЛАЯ И ТЕМНАЯ ТЕМЫ
+======================================== */
+
+function setTheme(light){
+
+  root.classList.toggle('light',light);
+
+  $('eTheme').textContent=light?'☾':'☀';
+
+  $('eTheme').setAttribute(
+
+    'aria-pressed',
+
+    String(light)
+
+  );
+
+  save(
+
+    'eye-future-theme',
+
+    light?'light':'dark'
+
+  );
+
+}
+
+$('eTheme').onclick=()=>{
+
+  setTheme(!root.classList.contains('light'));
+
+};
+
+/* ========================================
+   КНОПКИ НАВИГАЦИИ
+======================================== */
+
+root.querySelectorAll('[data-go]')
+
+  .forEach(b=>{
+
+    b.onclick=()=>go(b.dataset.go);
+
+  });
+
+root.querySelectorAll('[data-lang]')
+
+  .forEach(b=>{
+
+    b.onclick=()=>{
+
+      setLang(Number(b.dataset.lang));
+
+    };
+
+  });
+
+/* ========================================
+   СИНХРОНИЗАЦИЯ МЕЖДУ ВКЛАДКАМИ
+======================================== */
+
+window.addEventListener('storage',e=>{
+
+  if(e.key===STORAGE_KEY){
+
+    if(restoreResponse()){
+
+      render();
+
+      stats();
 
     }
 
   }
 
+});
 
-  /* НОВЫЕ ЦВЕТА ДИАГРАММ */
+/* ========================================
+   АНИМАЦИИ ПРИ ПРОКРУТКЕ
+======================================== */
 
-  if(typeof colors!=='undefined'){
+if(
 
-    const futureColors=[
+  'IntersectionObserver' in window
 
-      '#3f9ee3',
-      '#8b70d6',
-      '#38b9b3',
-      '#586fd6',
-      '#bd80db',
-      '#d3a451',
-      '#80a2b8',
-      '#c0759a',
-      '#798bb1'
+  &&!reduced.matches
 
-    ];
+){
 
-    colors.splice(
-      0,
-      colors.length,
-      ...futureColors
-    );
+  const observer=new IntersectionObserver(
 
-  }
+    entries=>{
 
-  /* ОБНОВЛЯЕМ СТАТИСТИКУ,
-     НЕ НАРУШАЯ БЛОКИРОВКУ */
+      entries.forEach(e=>{
 
-  if(typeof stats==='function'){
+        if(e.isIntersecting){
 
-    stats();
+          e.target.classList.add('visible');
 
-  }
+          observer.unobserve(e.target);
+
+        }
+
+      });
+
+    },
+
+    {threshold:.005}
+
+  );
+
+  root.classList.add('motion');
+
+  root.querySelectorAll('.reveal')
+
+    .forEach(e=>observer.observe(e));
+
+}
+
+/* ========================================
+   ВОССТАНОВЛЕНИЕ НАСТРОЕК
+======================================== */
+
+const savedLang=Number(
+
+  read('eye-future-language')
+
+);
+
+if([0,1,2].includes(savedLang)){
+
+  lang=savedLang;
+
+}
+
+const savedScale=Number(
+
+  read('eye-future-scale')
+
+);
+
+if(
+
+  Number.isFinite(savedScale)
+
+  &&savedScale>=100
+
+  &&savedScale<=200
+
+){
+
+  scale=savedScale;
+
+}
+
+setTheme(
+
+  read('eye-future-theme')==='light'
+
+);
+
+/* ========================================
+   ЗАПУСК САЙТА
+======================================== */
+
+setScale(scale);
+
+setLang(lang);
+
+consent();
 
 })();
 
 </script>
+
+</body>
+</html>
