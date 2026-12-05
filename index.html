@@ -1,10 +1,10 @@
-V
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EYE STUDY</title>
+<title>EYE STUDY — Future Vision</title>
 
 <style>
 
@@ -18,17 +18,19 @@ html {
 
 body {
   margin: 0;
-  --bg: #080b0d;
-  --fg: #f2f5f6;
-  --muted: #b4c2c9;
-  --accent: #39b9cc;
-  --panel: #111b20;
-  --border: #293b42;
-  --rgb: 8,11,13;
+  --bg: #070b1d;
+  --rgb: 7,11,29;
+  --fg: #f1f4ff;
+  --muted: #a6b2ce;
+  --accent: #69e3ff;
+  --violet: #a38aff;
+  --panel: #101831;
+  --line: #29375c;
+  --button: #5e4fce;
 
-  color: var(--fg);
+  font-family: system-ui, Arial, sans-serif;
   background: var(--bg);
-  font-family: Arial, sans-serif;
+  color: var(--fg);
   transition: background .5s, color .5s;
   color-scheme: dark;
 }
@@ -36,89 +38,52 @@ body {
 /* СВЕТЛАЯ ТЕМА */
 
 body.light {
-  --bg: #f8fafb;
-  --fg: #14262e;
-  --muted: #40535d;
-  --accent: #08748a;
+  --bg: #f5f7ff;
+  --rgb: 245,247,255;
+  --fg: #16213e;
+  --muted: #465775;
+  --accent: #006b9c;
+  --violet: #6540bb;
   --panel: #ffffff;
-  --border: #c5d6dc;
-  --rgb: 248,250,251;
-
+  --line: #ccd7ed;
+  --button: #5142b5;
   color-scheme: light;
-}
-
-/* ГЛАВНЫЙ ЭКРАН */
-
-.hero {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding: 110px 8% 120px;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-/* ФОТОГРАФИЯ ГЛАЗА */
-
-.photo {
-  position: absolute;
-  inset: 0 0 0 16%;
-  z-index: -2;
-  object-fit: cover;
-  object-position: 65% center;
-  width: 84%;
-  height: 100%;
-  animation: eyeZoom 22s ease-in-out infinite alternate;
-}
-
-/* ПЛАВНЫЙ ПЕРЕХОД ФОТО В ФОН */
-
-.shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  background:
-
-    linear-gradient(
-      90deg,
-      var(--bg) 0%,
-      rgba(var(--rgb),.98) 15%,
-      rgba(var(--rgb),.8) 30%,
-      rgba(var(--rgb),.15) 72%,
-      rgba(var(--rgb),.05)
-    ),
-
-    linear-gradient(
-      0deg,
-      var(--bg),
-      transparent 30%
-    );
-
-  transition: background .5s;
 }
 
 /* ВЕРХНЕЕ МЕНЮ */
 
-nav {
-  position: absolute;
-  top: 25px;
-  left: 7%;
-  right: 7%;
-
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(var(--rgb),.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  padding: 15px 6%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-name {
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 2px;
-  font-size: 20px;
+}
+
+.logo-sub {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
 }
 
 .controls {
@@ -126,83 +91,27 @@ nav {
   gap: 5px;
 }
 
-nav button {
-  padding: 8px 10px;
-  font-size: 12px;
-}
-
-/* ШРИФТЫ */
-
-h1 {
-  font-size: clamp(36px,7vw,90px);
-  font-weight: 500;
-  letter-spacing: -.055em;
-  line-height: 1.05;
-  margin: 20px 0;
-}
-
-h2 {
-  font-size: clamp(28px,5vw,60px);
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.13;
-  margin: 20px 0;
-}
-
-h3 {
-  font-size: 23px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.75;
-}
-
-small {
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 600;
-}
-
-.accent {
-  color: var(--accent);
-}
-
 /* КНОПКИ */
 
 button, select {
   font: inherit;
   font-size: 14px;
-  border: 1px solid var(--border);
-  background: var(--panel);
   color: var(--fg);
-  border-radius: 7px;
+  background: var(--panel);
   padding: 12px 17px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   cursor: pointer;
-  transition: background .3s,
-              border .3s,
-              transform .3s;
+  transition:
+    background .3s,
+    border .3s,
+    box-shadow .3s,
+    transform .3s;
 }
 
 button:hover {
   border-color: var(--accent);
-}
-
-button:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-button.primary,
-button.active {
-  background: #087e92;
-  color: white;
-  border-color: #087e92;
+  box-shadow: 0 0 18px #5589ff22;
 }
 
 button:disabled {
@@ -210,65 +119,235 @@ button:disabled {
   cursor: default;
 }
 
-.intro {
-  max-width: 530px;
-  animation: focus 1.2s both;
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.intro p {
-  max-width: 380px;
+button.primary,
+button.active {
+  background: linear-gradient(
+    120deg,
+    #385baa,
+    var(--button)
+  );
+  border-color: #817de4;
+  color: white;
+  font-weight: 600;
+}
+
+.nav button {
+  padding: 7px 12px;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  min-height: calc(100svh - 70px);
+  padding: 70px 7% 110px;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* ФУТУРИСТИЧЕСКАЯ СЕТКА */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(
+      90deg,
+      #8297f414 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      #8297f414 1px,
+      transparent 1px
+    );
+  background-size: 45px 45px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000
+  );
+}
+
+/* АНИМИРОВАННАЯ РАДУЖКА */
+
+.iris {
+  position: absolute;
+  z-index: -2;
+  right: -6%;
+  top: 4%;
+  width: 77%;
+  height: 90%;
+  opacity: .95;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 40%
+  );
+  pointer-events: none;
+}
+
+.scan {
+  animation: scan 4s ease-in-out infinite alternate;
+}
+
+.orbit {
+  transform-origin: 320px 300px;
+  animation: spin 42s linear infinite;
+}
+
+.orbit2 {
+  transform-origin: 320px 300px;
+  animation: spin 27s linear infinite reverse;
+}
+
+.pulse {
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.heroText {
+  position: relative;
+  max-width: 580px;
+  animation: appear 1.1s both;
+}
+
+/* ЗАГОЛОВКИ */
+
+h1 {
+  font-size: clamp(40px,6vw,95px);
+  letter-spacing: -.055em;
+  line-height: 1.05;
+  font-weight: 650;
+  margin: 22px 0;
+}
+
+h2 {
+  font-size: clamp(30px,5vw,58px);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  font-weight: 550;
+  margin: 16px 0;
+}
+
+h3 {
+  font-size: 23px;
+  line-height: 1.4;
+  font-weight: 550;
+}
+
+p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.gradient {
+  background: linear-gradient(
+    105deg,
+    var(--accent),
+    var(--violet)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
-  margin-top: 26px;
+  flex-wrap: wrap;
+  margin-top: 28px;
 }
 
 /* ДВИЖУЩАЯСЯ СТРЕЛКА */
 
 .down {
   position: absolute;
-  bottom: 23px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-
-  background: none;
+  background: transparent;
   border: 0;
   text-align: center;
-  min-width: 145px;
+  box-shadow: none;
 }
 
-.chevron {
+.down:hover {
+  box-shadow: none;
+}
+
+.arrow {
   width: 13px;
   height: 13px;
-  display: block;
-
-  border-bottom: 2px solid var(--accent);
   border-right: 2px solid var(--accent);
-
-  margin: 12px auto;
-
+  border-bottom: 2px solid var(--accent);
+  margin: 10px auto;
   animation: bounce 1.8s infinite ease-in-out;
 }
 
 /* РАЗДЕЛЫ САЙТА */
 
 .section {
-  padding: 100px 8%;
-  min-height: 350px;
+  padding: 90px 7%;
   max-width: 1300px;
   margin: auto;
+  scroll-margin-top: 85px;
 }
 
-/* ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 25px;
+  margin: 15px 0;
+  position: relative;
+  overflow: hidden;
+  transition: background .5s;
+}
+
+.panel::before {
+  content: "";
+  height: 1px;
+  width: 70%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--violet),
+    transparent
+  );
+  position: absolute;
+  top: 0;
+  left: 15%;
+  opacity: .6;
+}
+
+/* ПОЯВЛЕНИЕ ТЕКСТА ПРИ ПРОКРУТКЕ */
 
 .motion .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  filter: blur(6px);
-
+  transform: translateY(30px);
+  filter: blur(7px);
   transition:
     opacity 1s,
     transform 1s,
@@ -281,53 +360,85 @@ button:disabled {
   filter: none;
 }
 
-/* КАРТОЧКИ */
-
-.panel {
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel);
-  transition: background .5s;
-}
-
-.row {
+.flex {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
+}
+
+/* КАРТОЧКИ ИССЛЕДОВАНИЯ */
+
+.chips {
+  display: grid;
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+  gap: 15px;
+  margin-top: 24px;
+}
+
+.chip {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.chip p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.chip strong {
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.tag {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
 }
 
 /* ОПРОС */
 
 .option {
+  width: 100%;
   display: block;
   text-align: left;
-  width: 100%;
-  margin: 8px 0;
-  padding: 14px;
+  padding: 16px;
+  margin: 9px 0;
+  background: rgba(var(--rgb),.4);
 }
 
 .option.chosen {
   border-color: var(--accent);
-  box-shadow: inset 3px 0 var(--accent);
-  color: var(--fg);
+  box-shadow:
+    inset 3px 0 var(--accent),
+    0 0 12px #5d93ff19;
 }
 
-/* ПОЛОСА ПРОГРЕССА */
+/* ИНДИКАТОР ПРОГРЕССА */
 
 .bar {
   height: 6px;
-  background: var(--border);
-  border-radius: 4px;
+  background: var(--line);
   overflow: hidden;
+  border-radius: 5px;
 }
 
 .fill {
   height: 100%;
-  background: var(--accent);
-  transition: width .4s;
+  background: linear-gradient(
+    90deg,
+    var(--violet),
+    var(--accent)
+  );
+  transition: width .5s;
 }
 
 /* СТАТИСТИКА */
@@ -337,119 +448,141 @@ button:disabled {
   justify-content: space-between;
   gap: 10px;
   font-size: 14px;
-  margin: 14px 0 7px;
+  margin: 15px 0 7px;
 }
 
 .statline span:last-child {
   white-space: nowrap;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
-/* НИЖНЯЯ ЧАСТЬ САЙТА */
+/* НИЖНЯЯ ЧАСТЬ */
 
 footer {
-  padding: 35px 8%;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
+  padding: 35px 7%;
+  font-size: 13px;
   color: var(--muted);
-  font-size: 12px;
 }
 
 /* АНИМАЦИИ */
 
-@keyframes eyeZoom {
-
+@keyframes scan {
   from {
-    transform: scale(1);
+    transform: translateY(-150px);
+    opacity: .25;
   }
-
   to {
-    transform: scale(1.07);
+    transform: translateY(150px);
+    opacity: .9;
   }
+}
 
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .45;
+  }
 }
 
 @keyframes bounce {
-
   0%,100% {
     transform: translateY(0) rotate(45deg);
   }
-
   50% {
     transform: translateY(8px) rotate(45deg);
   }
-
 }
 
-@keyframes focus {
-
+@keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(18px);
-    filter: blur(6px);
+    filter: blur(8px);
+    transform: translateY(20px);
   }
-
   to {
     opacity: 1;
-    transform: none;
     filter: none;
+    transform: none;
   }
-
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ */
+/* ВЕРСИЯ ДЛЯ ТЕЛЕФОНА */
 
 @media(max-width:650px) {
 
   .hero {
     align-items: flex-end;
-    padding: 130px 7% 120px;
-    min-height: max(720px,100svh);
+    padding: 300px 6% 110px;
+    min-height: 760px;
   }
 
-  .photo {
-    inset: 0;
-    width: 100%;
-    object-position: 65% top;
+  .iris {
+    right: -12%;
+    top: 0;
+    width: 124%;
+    height: 57%;
+    mask-image: linear-gradient(
+      0deg,
+      transparent 0%,
+      #000 40%
+    );
   }
 
-  .shade {
-
-    background:
-
-      linear-gradient(
-        0deg,
-        var(--bg) 3%,
-        rgba(var(--rgb),.96) 30%,
-        rgba(var(--rgb),.15) 72%,
-        rgba(var(--rgb),.6)
-      );
-
-  }
-
-  .section {
-    padding: 60px 6%;
-  }
-
-  .panel {
-    padding: 18px;
+  .heroText {
+    max-width: 100%;
   }
 
   h1 {
-    font-size: clamp(34px,10vw,65px);
+    font-size: clamp(35px,9vw,65px);
   }
 
-  .logo {
-    font-size: 16px;
+  .section {
+    padding: 60px 5%;
   }
 
-  nav button {
+  .panel {
+    padding: 17px;
+  }
+
+  .chip {
+    padding: 10px;
+  }
+
+  .chip strong {
+    font-size: 29px;
+  }
+
+  .chip p {
+    font-size: 11px;
+  }
+
+  .chips {
+    gap: 7px;
+  }
+
+  .nav button {
     padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .logo-name {
+    font-size: 13px;
   }
 
 }
 
 @media(prefers-reduced-motion:reduce) {
 
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
@@ -461,7 +594,7 @@ footer {
     transform: none;
   }
 
-  .chevron {
+  .arrow {
     transform: rotate(45deg);
   }
 
@@ -472,91 +605,369 @@ footer {
 
 <body>
 
-<!-- ГЛАВНАЯ СТРАНИЦА -->
+<!-- МЕНЮ -->
 
-<header class="hero">
+<nav class="nav">
 
-  <img class="photo"
-    alt=""
-    src="https://images.unsplash.com/photo-1613575569208-b769cfe6f67a?auto=format&fit=crop&w=1800&q=85"
-    onerror="this.onerror=null;this.src='https://images.pexels.com/photos/9929043/pexels-photo-9929043.jpeg?auto=compress&cs=tinysrgb&w=1600'">
+  <div class="logo">
 
-  <div class="shade"></div>
+    <svg width="32" height="32"
+      viewBox="0 0 36 36" fill="none">
 
-  <nav>
+      <circle cx="18" cy="18" r="13"
+        stroke="var(--accent)"
+        stroke-width="1.2"
+        stroke-dasharray="16 5"/>
 
-    <div class="logo">
+      <path
+        d="M4 18Q18 3 32 18Q18 33 4 18Z"
+        stroke="var(--accent)"
+        stroke-width="1.3"/>
 
-      EYE <span class="accent">STUDY.</span>
+      <circle cx="18" cy="18" r="5"
+        fill="var(--violet)"/>
 
-    </div>
+    </svg>
 
-    <div class="controls">
+    <div>
 
-      <button data-lang="1">KZ</button>
+      <div class="logo-name">
+        EYE<span class="accent">STUDY.</span>
+      </div>
 
-      <button data-lang="0" class="active">RU</button>
-
-      <button data-lang="2">EN</button>
-
-      <button id="theme" aria-label="Сменить тему">☀</button>
-
-    </div>
-
-  </nav>
-
-  <div class="intro">
-
-    <small data-t="tag">
-      НАУЧНО-ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ
-    </small>
-
-    <h1>
-
-      <span data-t="head">
-        Посмотри на мир
-      </span>
-
-      <br>
-
-      <span class="accent" data-t="accent">
-        иначе.
-      </span>
-
-    </h1>
-
-    <p data-t="intro">
-      Исследование состояния зрения и зрительной
-      нагрузки. Каждый взгляд имеет значение.
-    </p>
-
-    <div class="actions">
-
-      <button class="primary"
-        data-t="start"
-        data-go="survey">
-        Пройти опрос →
-      </button>
-
-      <button
-        data-t="more"
-        data-go="about">
-        Подробнее
-      </button>
+      <div class="logo-sub" data-t="logoSub">
+        ИССЛЕДОВАНИЕ ЗРЕНИЯ
+      </div>
 
     </div>
 
   </div>
 
-  <button class="down" data-go="about">
+  <div class="controls">
 
-    <small data-t="scroll">
-      ЛИСТАЙ ВНИЗ
+    <button data-lang="1">KZ</button>
+
+    <button data-lang="0" class="active">RU</button>
+
+    <button data-lang="2">EN</button>
+
+    <button id="theme"
+      aria-label="Сменить тему">☀</button>
+
+  </div>
+
+</nav>
+
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<header class="hero">
+
+<!-- РАДУЖКА И ЭФФЕКТ СКАНИРОВАНИЯ -->
+
+<svg class="iris"
+  viewBox="0 0 640 600"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true">
+
+  <defs>
+
+    <radialGradient id="glow">
+
+      <stop offset="0"
+        stop-color="#75dfff"
+        stop-opacity=".2"/>
+
+      <stop offset=".55"
+        stop-color="#4e55c2"
+        stop-opacity=".23"/>
+
+      <stop offset="1"
+        stop-color="#5957b5"
+        stop-opacity="0"/>
+
+    </radialGradient>
+
+
+    <radialGradient id="irisGradient">
+
+      <stop offset="0" stop-color="#030714"/>
+
+      <stop offset=".35" stop-color="#080c23"/>
+
+      <stop offset=".42" stop-color="#315d9d"/>
+
+      <stop offset=".57" stop-color="#83dbff"/>
+
+      <stop offset=".7" stop-color="#5552ba"/>
+
+      <stop offset=".88" stop-color="#192849"/>
+
+      <stop offset="1" stop-color="#080d20"/>
+
+    </radialGradient>
+
+
+    <radialGradient id="irisShade">
+
+      <stop offset="0"
+        stop-color="#000"
+        stop-opacity="0"/>
+
+      <stop offset=".72"
+        stop-color="#0a102a"
+        stop-opacity="0"/>
+
+      <stop offset="1"
+        stop-color="#050a18"
+        stop-opacity=".85"/>
+
+    </radialGradient>
+
+
+    <linearGradient id="laser">
+
+      <stop stop-color="#75eaff"
+        stop-opacity="0"/>
+
+      <stop offset=".5"
+        stop-color="#a6faff"/>
+
+      <stop offset="1"
+        stop-color="#75eaff"
+        stop-opacity="0"/>
+
+    </linearGradient>
+
+
+    <clipPath id="irisClip">
+
+      <circle cx="320" cy="300" r="153"/>
+
+    </clipPath>
+
+  </defs>
+
+
+  <circle cx="320" cy="300" r="290"
+    fill="url(#glow)"/>
+
+  <circle cx="320" cy="300" r="153"
+    fill="url(#irisGradient)"/>
+
+  <g id="fibers" clip-path="url(#irisClip)"></g>
+
+  <circle cx="320" cy="300" r="153"
+    fill="url(#irisShade)"/>
+
+  <circle cx="320" cy="300" r="52"
+    fill="#030611"
+    stroke="#355c9d"
+    stroke-width="3"/>
+
+  <ellipse cx="290" cy="266"
+    rx="18" ry="9"
+    transform="rotate(-30 290 266)"
+    fill="#f0fcff"
+    opacity=".8"/>
+
+  <circle cx="320" cy="300" r="167"
+    fill="none"
+    stroke="#67d9ff"
+    stroke-width="1.5"
+    opacity=".7"/>
+
+
+  <!-- ВРАЩАЮЩИЕСЯ КОЛЬЦА -->
+
+  <g class="orbit" fill="none">
+
+    <circle cx="320" cy="300" r="184"
+      stroke="#7e83ff"
+      stroke-width="2"
+      stroke-dasharray="85 18 5 20"/>
+
+    <circle cx="320" cy="300" r="201"
+      stroke="#6edbff"
+      stroke-width="1"
+      stroke-dasharray="2 8"/>
+
+    <circle cx="320" cy="300" r="222"
+      stroke="#747aff"
+      stroke-opacity=".5"
+      stroke-dasharray="120 100"/>
+
+  </g>
+
+
+  <g class="orbit2" fill="none">
+
+    <circle cx="320" cy="300" r="239"
+      stroke="#9b8aff"
+      stroke-width="4"
+      stroke-dasharray="45 345 80 180"/>
+
+    <circle cx="320" cy="300" r="255"
+      stroke="#589ad5"
+      stroke-width=".8"
+      stroke-dasharray="5 20"/>
+
+  </g>
+
+
+  <g stroke="#63e8ff"
+    opacity=".5"
+    fill="none">
+
+    <path d="
+      M60 160V104H120
+      M520 104H580V160
+      M60 440V496H120
+      M520 496H580V440
+    "/>
+
+    <path d="
+      M320 25V47
+      M320 553V575
+      M45 300H65
+      M575 300H595
+    "/>
+
+  </g>
+
+
+  <!-- СКАНИРУЮЩАЯ ЛИНИЯ -->
+
+  <g class="scan">
+
+    <rect x="70" y="280"
+      width="500" height="40"
+      fill="#64ccff"
+      opacity=".035"/>
+
+    <rect x="70" y="299"
+      width="500" height="2"
+      fill="url(#laser)"/>
+
+  </g>
+
+
+  <g fill="var(--accent)"
+    font-family="monospace"
+    font-size="11"
+    letter-spacing="2">
+
+    <text x="75" y="90">VISION / 03</text>
+
+    <text x="420" y="525">OPTICAL FIELD</text>
+
+    <text x="80" y="525">EYE STUDY</text>
+
+  </g>
+
+  <circle class="pulse"
+    cx="560" cy="89" r="4"
+    fill="#76eaff"/>
+
+</svg>
+
+
+<!-- ГЛАВНЫЕ НАДПИСИ -->
+
+<div class="heroText">
+
+  <div style="
+    display:flex;
+    align-items:center;
+    gap:8px
+  ">
+
+    <span style="
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 12px var(--accent)
+    "></span>
+
+    <small data-t="tag">
+      ИССЛЕДОВАНИЕ ПРОБЛЕМ СО ЗРЕНИЕМ
     </small>
 
-    <span class="chevron"></span>
+  </div>
 
-  </button>
+  <h1>
+
+    <span data-t="head">
+      ПОСМОТРИ НА МИР
+    </span>
+
+    <br>
+
+    <span class="gradient" data-t="accent">
+      ИНАЧЕ.
+    </span>
+
+  </h1>
+
+  <p style="max-width:390px" data-t="intro">
+
+    Как повседневные привычки связаны
+    с нашим зрением?
+    Стань частью научного исследования.
+
+  </p>
+
+  <div class="actions">
+
+    <button class="primary"
+      data-go="survey"
+      data-t="start">
+
+      Пройти опрос ↗
+
+    </button>
+
+    <button data-go="about" data-t="more">
+
+      Подробнее
+
+    </button>
+
+  </div>
+
+  <div style="
+    margin-top:28px;
+    display:flex;
+    gap:8px;
+    align-items:center
+  ">
+
+    <div style="
+      width:28px;
+      height:1px;
+      background:var(--accent)
+    "></div>
+
+    <small data-t="mission"
+      style="letter-spacing:1px">
+
+      НАУКА · ЗРЕНИЕ · БУДУЩЕЕ
+
+    </small>
+
+  </div>
+
+</div>
+
+
+<button class="down" data-go="about">
+
+  <small data-t="scroll">ЛИСТАЙ ВНИЗ</small>
+
+  <div class="arrow"></div>
+
+</button>
 
 </header>
 
@@ -567,60 +978,86 @@ footer {
 
   <div class="reveal">
 
-    <small data-t="about">
-      01 / О ПРОЕКТЕ
+    <small>
+      01 / <span data-t="about">О ПРОЕКТЕ</span>
     </small>
 
     <h2 data-t="aboutTitle">
-      Мир начинается с твоего взгляда.
+      Будущее начинается с твоего взгляда.
     </h2>
 
     <p data-t="aboutText">
-      Изучаем состояние зрения, зрительную нагрузку
-      и привычки использования электронных устройств
+
+      Мы исследуем состояние зрения,
+      цифровые привычки, зрительные симптомы
+      и условия учебы и работы
       среди людей разных возрастов.
+
     </p>
 
-    <div style="
-      display:flex;
-      justify-content:space-between;
-      gap:15px;
-      flex-wrap:wrap;
-      border-top:1px solid var(--border);
-      margin-top:35px;
-      padding-top:25px;
-    ">
+    <div class="chips">
 
-      <div>
+      <div class="chip">
 
-        <span class="accent"
-          style="font-size:40px;font-weight:300">
-          20
-        </span>
+        <strong>20</strong>
 
         <p data-t="questions">Вопросов</p>
 
       </div>
 
-      <div>
+      <div class="chip">
 
-        <span class="accent"
-          style="font-size:40px;font-weight:300">
-          03
-        </span>
+        <strong>03</strong>
 
         <p data-t="languages">Языка</p>
 
       </div>
 
-      <div>
+      <div class="chip">
 
-        <span class="accent"
-          style="font-size:40px;font-weight:300">
-          11+
+        <strong>04</strong>
+
+        <p data-t="groups">Возрастные группы</p>
+
+      </div>
+
+    </div>
+
+
+    <div class="panel" style="margin-top:25px">
+
+      <div class="flex">
+
+        <small data-t="focus">
+          В ФОКУСЕ ИССЛЕДОВАНИЯ
+        </small>
+
+        <span class="accent">◎</span>
+
+      </div>
+
+      <div style="
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        margin-top:16px
+      ">
+
+        <span class="tag" data-t="screen">
+          Экранное время
         </span>
 
-        <p data-t="age">Возраст участников</p>
+        <span class="tag" data-t="health">
+          Здоровье глаз
+        </span>
+
+        <span class="tag" data-t="habits">
+          Привычки
+        </span>
+
+        <span class="tag" data-t="prevention">
+          Профилактика
+        </span>
 
       </div>
 
@@ -631,27 +1068,31 @@ footer {
 </section>
 
 
-<!-- ОПРОС -->
+<!-- АНКЕТА -->
 
 <section class="section" id="survey">
 
   <div class="reveal">
 
-    <small data-t="research">
-      02 / ИССЛЕДОВАНИЕ
+    <small>
+
+      02 / <span data-t="survey">АНКЕТА</span>
+
     </small>
 
     <h2 data-t="surveyTitle">
-      Твой ответ имеет значение.
+      Твой взгляд. Твой вклад.
     </h2>
 
-    <p data-t="voluntary">
-      Участие добровольное. Опрос не является
-      медицинской диагностикой.
-      Для проверки используйте условные ответы.
+    <p data-t="notice">
+
+      Участие добровольное.
+      Это демонстрационный опрос —
+      используй условные ответы.
+
     </p>
 
-    <div class="panel" id="question"></div>
+    <div class="panel" id="quiz"></div>
 
   </div>
 
@@ -664,17 +1105,22 @@ footer {
 
   <div class="reveal">
 
-    <small data-t="stats">
-      03 / СТАТИСТИКА
+    <small>
+
+      03 / <span data-t="stats">АНАЛИТИКА</span>
+
     </small>
 
     <h2 data-t="statsTitle">
-      Исследование в цифрах.
+      Зрение в цифрах.
     </h2>
 
     <p data-t="demo">
-      Демонстрационная статистика.
-      Исходные 60 анкет вымышлены.
+
+      60 вымышленных анкет для демонстрации
+      интерфейса. Это не реальные результаты
+      исследования.
+
     </p>
 
     <div id="results"></div>
@@ -684,112 +1130,252 @@ footer {
 </section>
 
 
-<!-- ПОДПИСЬ АВТОРА -->
+<!-- АВТОР -->
 
 <footer>
+
+  <div style="
+    letter-spacing:2px;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:12px
+  ">
+
+    EYE STUDY.
+
+  </div>
+
   EYE STUDY © 2026 — Апсаликова Амина
+
 </footer>
 
 
 <script>
 
+/* СОЗДАНИЕ ТЕКСТУРЫ РАДУЖКИ */
+
+const $ = id => document.getElementById(id);
+
+const ns = 'http://www.w3.org/2000/svg';
+
+for(let i = 0; i < 420; i++) {
+
+  const a = i * Math.PI * 2 / 420;
+
+  const r1 = 55 + ((i * 17) % 29);
+
+  const r2 = 118 + ((i * 31) % 36);
+
+  const p = document.createElementNS(ns,'path');
+
+  const x1 = 320 + r1 * Math.cos(a);
+
+  const y1 = 300 + r1 * Math.sin(a);
+
+  const x2 = 320 + r2 * Math.cos(a + .012);
+
+  const y2 = 300 + r2 * Math.sin(a + .012);
+
+  const rm = (r1 + r2) / 2;
+
+  p.setAttribute('d',`
+
+    M${x1} ${y1}
+
+    Q${320 + rm * Math.cos(a + .025)}
+
+    ${300 + rm * Math.sin(a + .025)}
+
+    ${x2} ${y2}
+
+  `);
+
+  p.setAttribute('fill','none');
+
+  p.setAttribute('stroke',[
+
+    '#8dcfff',
+    '#6586dd',
+    '#293b85',
+    '#a4a0ee',
+    '#3bc8df',
+    '#080f35'
+
+  ][i % 6]);
+
+  p.setAttribute(
+    'stroke-width',
+    .4 + (i % 5) * .32
+  );
+
+  p.setAttribute(
+    'opacity',
+    .25 + (i % 7) * .095
+  );
+
+  $('fibers').appendChild(p);
+
+}
+
+
+/* НАСТРОЙКИ */
+
+let lang = 0;
+let step = 0;
+let answers = {};
+let records = [];
+let done = false;
+let age = 'all';
+let chart = 'bar';
+
+const tr = (...v) => v[lang];
+
+
 /* ВАРИАНТЫ ОТВЕТОВ */
 
-const f = [
+const F = [
+
   ['Часто','Иногда','Редко','Никогда'],
+
   ['Жиі','Кейде','Сирек','Ешқашан'],
+
   ['Often','Sometimes','Rarely','Never']
+
 ];
 
-const yn = [
-  ['Да','Нет'],
-  ['Иә','Жоқ'],
-  ['Yes','No']
+const Y = [
+
+  ['Да','Нет','Не знаю'],
+
+  ['Иә','Жоқ','Білмеймін'],
+
+  ['Yes','No','Not sure']
+
 ];
 
-const u = yn.map((a,i) => [
-  ...a,
-  ['Не знаю','Білмеймін','Not sure'][i]
-]);
 
-
-/* ВСЕ 20 ВОПРОСОВ */
+/* ВСЕ 20 НОВЫХ ВОПРОСОВ */
 
 const q = [
 
+  /* 1 */
+
   [
+
     [
       'Сколько вам лет?',
       'Жасыңыз нешеде?',
       'How old are you?'
     ],
+
     [
+
       [
         '11–13 лет',
         '14–16 лет',
         '17–18 лет',
         '19 лет и старше'
       ],
+
       [
         '11–13 жас',
         '14–16 жас',
         '17–18 жас',
         '19 жас және одан жоғары'
       ],
+
       [
         '11–13 years',
         '14–16 years',
         '17–18 years',
         '19 years and older'
       ]
+
     ]
+
   ],
 
+
+  /* 2 */
+
   [
+
     [
-      'Есть ли у вас проблемы со зрением?',
-      'Көру қабілетіңізде мәселелер бар ма?',
-      'Do you have vision problems?'
+      'Как вы оцениваете четкость своего зрения?',
+      'Көру айқындығын қалай бағалайсыз?',
+      'How would you rate the clarity of your vision?'
     ],
-    u
-  ],
 
-  [
     [
-      'Носите ли вы очки или контактные линзы для коррекции зрения?',
-      'Көруді түзету үшін көзілдірік немесе жанаспалы линза тағасыз ба?',
-      'Do you wear corrective glasses or contact lenses?'
-    ],
-    yn
+
+      [
+        'Очень хорошая',
+        'Хорошая',
+        'Средняя',
+        'Плохая',
+        'Очень плохая'
+      ],
+
+      [
+        'Өте жақсы',
+        'Жақсы',
+        'Орташа',
+        'Нашар',
+        'Өте нашар'
+      ],
+
+      [
+        'Very good',
+        'Good',
+        'Fair',
+        'Poor',
+        'Very poor'
+      ]
+
+    ]
+
   ],
 
+
+  /* 3 */
+
   [
+
     [
-      'Диагностировал ли у вас офтальмолог нарушение зрения или заболевание глаз?',
-      'Офтальмолог сізге көз ауруы немесе көру бұзылысы диагнозын қойды ма?',
-      'Has an ophthalmologist diagnosed you with a vision disorder or eye disease?'
+      'Диагностировал ли врач у вас заболевание глаз или нарушение зрения?',
+      'Дәрігер көз ауруын немесе көру бұзылысын анықтады ма?',
+      'Has a doctor diagnosed an eye disease or vision disorder?'
     ],
-    u
+
+    Y
+
   ],
 
+
+  /* 4 — МНОЖЕСТВЕННЫЙ ВЫБОР */
+
   [
+
     [
       'Какие нарушения зрения или заболевания глаз у вас диагностированы?',
-      'Сізге қандай көз аурулары немесе көру бұзылыстары диагнозы қойылған?',
+      'Қандай көз аурулары немесе көру бұзылыстары анықталған?',
       'Which vision disorders or eye diseases have you been diagnosed with?'
     ],
+
     [
+
       [
-        'Близорукость (миопия)',
-        'Дальнозоркость (гиперметропия)',
+        'Близорукость',
+        'Дальнозоркость',
         'Астигматизм',
         'Катаракта',
         'Глаукома',
         'Синдром сухого глаза',
         'Другое',
-        'Не знаю свой диагноз',
+        'Не знаю диагноз',
         'Диагноза нет'
       ],
+
       [
         'Миопия',
         'Гиперметропия',
@@ -798,9 +1384,10 @@ const q = [
         'Глаукома',
         'Құрғақ көз синдромы',
         'Басқа',
-        'Диагнозымды білмеймін',
+        'Диагнозды білмеймін',
         'Диагноз жоқ'
       ],
+
       [
         'Myopia',
         'Hyperopia',
@@ -812,282 +1399,474 @@ const q = [
         'Unknown diagnosis',
         'No diagnosis'
       ]
+
     ]
+
   ],
 
-  [
-    [
-      'Как часто вы испытываете усталость глаз?',
-      'Көзіңіз қаншалықты жиі шаршайды?',
-      'How often do your eyes feel tired?'
-    ],
-    f
-  ],
+
+  /* 5 */
 
   [
+
     [
-      'Как часто вы замечаете пятна, точки или «мушки» перед глазами?',
-      'Көзіңіздің алдында дақтар немесе нүктелер қаншалықты жиі пайда болады?',
-      'How often do you notice spots or floaters?'
+      'Используете ли вы средства коррекции зрения?',
+      'Көруді түзету құралдарын қолданасыз ба?',
+      'Do you use vision correction?'
     ],
-    f
+
+    [
+
+      [
+        'Очки',
+        'Контактные линзы',
+        'Очки и линзы',
+        'Нет'
+      ],
+
+      [
+        'Көзілдірік',
+        'Жанаспалы линзалар',
+        'Екеуі де',
+        'Жоқ'
+      ],
+
+      [
+        'Glasses',
+        'Contact lenses',
+        'Both',
+        'Neither'
+      ]
+
+    ]
+
   ],
 
-  [
-    [
-      'Как часто вы замечаете нечеткость или размытость зрения?',
-      'Көруіңіз қаншалықты жиі бұлыңғырланады?',
-      'How often do you experience blurred vision?'
-    ],
-    f
-  ],
+
+  /* 6 */
 
   [
+
     [
-      'Сколько времени в среднем за день вы проводите перед экраном телефона, компьютера или планшета?',
-      'Күніне экран алдында орташа қанша уақыт өткізесіз?',
-      'How much time do you spend using screens per day on average?'
+      'Сколько часов в день вы обычно проводите перед экранами?',
+      'Күніне экран алдында әдетте қанша сағат өткізесіз?',
+      'How many hours per day do you usually spend using screens?'
     ],
+
     [
+
       [
         'Менее 2 часов',
-        'От 2 до 4 часов',
+        '2–4 часа',
         'Более 4, до 6 часов',
         'Более 6 часов'
       ],
+
       [
         '2 сағаттан аз',
         '2–4 сағат',
         '4 сағаттан артық, 6 сағатқа дейін',
         '6 сағаттан артық'
       ],
+
       [
         'Under 2 hours',
         '2–4 hours',
         'Over 4, up to 6 hours',
         'Over 6 hours'
       ]
+
     ]
+
   ],
 
-  [
-    [
-      'Как часто вы используете электронные устройства в темноте?',
-      'Қараңғыда электрондық құрылғыларды қаншалықты жиі пайдаланасыз?',
-      'How often do you use electronic devices in the dark?'
-    ],
-    f
-  ],
+
+  /* 7 */
 
   [
-    [
-      'Как часто вы держите телефон на расстоянии менее 30 см от глаз?',
-      'Телефонды көзден 30 см-ден жақын қаншалықты жиі ұстайсыз?',
-      'How often do you hold your phone less than 30 cm from your eyes?'
-    ],
-    f.map((a,i) => [
-      ...a,
-      ['Не знаю','Білмеймін','Not sure'][i]
-    ])
-  ],
 
-  [
     [
-      'Как часто у вас возникают головные боли после длительного использования электронных устройств?',
-      'Құрылғыларды ұзақ пайдаланғаннан кейін басыңыз қаншалықты жиі ауырады?',
-      'How often do you experience headaches after prolonged device use?'
+      'Какое устройство вы используете чаще всего?',
+      'Қай құрылғыны жиі қолданасыз?',
+      'Which device do you use most often?'
     ],
-    f
-  ],
 
-  [
     [
-      'Как часто вы испытываете сухость, жжение или дискомфорт в глазах?',
-      'Көзіңізде құрғақтық, ашу немесе жайсыздық қаншалықты жиі болады?',
-      'How often do you experience eye dryness, burning or discomfort?'
-    ],
-    f
-  ],
 
-  [
-    [
-      'Делаете ли вы перерывы во время длительной работы с экраном?',
-      'Экранмен ұзақ жұмыс кезінде үзіліс жасайсыз ба?',
-      'Do you take breaks during prolonged screen use?'
-    ],
-    [
-      ['Да, регулярно','Иногда','Нет'],
-      ['Иә, үнемі','Кейде','Жоқ'],
-      ['Yes, regularly','Sometimes','No']
-    ]
-  ],
-
-  [
-    [
-      'Как часто вы выполняете упражнения для глаз?',
-      'Көз жаттығуларын қаншалықты жиі жасайсыз?',
-      'How often do you do eye exercises?'
-    ],
-    [
-      ['Регулярно','Иногда','Никогда'],
-      ['Үнемі','Кейде','Ешқашан'],
-      ['Regularly','Sometimes','Never']
-    ]
-  ],
-
-  [
-    [
-      'Как часто вы посещаете офтальмолога для проверки зрения?',
-      'Көру қабілетін тексеру үшін офтальмологқа қаншалықты жиі барасыз?',
-      'How often do you visit an ophthalmologist for an eye examination?'
-    ],
-    [
       [
-        'Два раза в год или чаще',
-        'Один раз в год',
-        'Раз в несколько лет',
-        'Только при появлении жалоб',
-        'Никогда'
+        'Смартфон',
+        'Ноутбук или компьютер',
+        'Планшет',
+        'Телевизор',
+        'Не использую'
       ],
+
       [
-        'Жылына екі рет немесе жиі',
-        'Жылына бір рет',
-        'Бірнеше жылда бір рет',
-        'Шағымдар болғанда ғана',
-        'Ешқашан'
+        'Смартфон',
+        'Ноутбук немесе компьютер',
+        'Планшет',
+        'Теледидар',
+        'Қолданбаймын'
       ],
+
       [
-        'Twice a year or more',
-        'Once a year',
-        'Every few years',
-        'Only when symptoms occur',
-        'Never'
+        'Smartphone',
+        'Laptop or computer',
+        'Tablet',
+        'Television',
+        'None'
       ]
+
     ]
+
   ],
 
-  [
-    [
-      'Есть ли у ваших близких кровных родственников проблемы со зрением или заболевания глаз?',
-      'Жақын қан туыстарыңызда көру бұзылыстары немесе көз аурулары бар ма?',
-      'Do your close biological relatives have vision problems or eye diseases?'
-    ],
-    u
-  ],
+
+  /* 8 */
 
   [
+
     [
-      'Считаете ли вы, что длительное использование электронных устройств может влиять на состояние зрения?',
-      'Электрондық құрылғыларды ұзақ пайдалану көру қабілетіне әсер етуі мүмкін деп ойлайсыз ба?',
-      'Do you think prolonged device use can affect vision?'
+      'Как часто вы используете экран при выключенном освещении?',
+      'Жарық өшірулі кезде экранды қаншалықты жиі қолданасыз?',
+      'How often do you use a screen with the lights off?'
     ],
-    [
-      ['Да','Нет','Затрудняюсь ответить'],
-      ['Иә','Жоқ','Жауап беруге қиналамын'],
-      ['Yes','No','Not sure']
-    ]
+
+    F
+
   ],
 
-  [
-    [
-      'Знаете ли вы способы профилактики нарушений зрения?',
-      'Көру бұзылыстарының алдын алу тәсілдерін білесіз бе?',
-      'Do you know ways to help prevent vision problems?'
-    ],
-    [
-      ['Да','Знаю некоторые','Нет'],
-      ['Иә','Кейбірін білемін','Жоқ'],
-      ['Yes','I know some','No']
-    ]
-  ],
+
+  /* 9 */
 
   [
+
     [
-      'Как вы оцениваете состояние своего зрения?',
-      'Көру қабілетіңізді қалай бағалайсыз?',
-      'How would you rate your vision?'
+      'Как долго вы обычно работаете с экраном без перерыва?',
+      'Экранмен үзіліссіз әдетте қанша уақыт жұмыс істейсіз?',
+      'How long do you usually use a screen without a break?'
     ],
+
     [
+
       [
-        'Отличное',
-        'Хорошее',
-        'Удовлетворительное',
-        'Плохое',
-        'Очень плохое'
+        'Менее 20 минут',
+        '20–60 минут',
+        'Более 60, до 120 минут',
+        'Более 120 минут',
+        'Не использую экран'
       ],
+
       [
-        'Өте жақсы',
-        'Жақсы',
-        'Қанағаттанарлық',
-        'Нашар',
-        'Өте нашар'
+        '20 минуттан аз',
+        '20–60 минут',
+        '60 минуттан артық, 120 минутқа дейін',
+        '120 минуттан артық',
+        'Экран қолданбаймын'
       ],
+
       [
-        'Excellent',
-        'Good',
-        'Fair',
-        'Poor',
-        'Very poor'
+        'Under 20 minutes',
+        '20–60 minutes',
+        'Over 60, up to 120 minutes',
+        'Over 120 minutes',
+        'No screen use'
       ]
+
     ]
+
+  ],
+
+
+  /* 10 */
+
+  [
+
+    [
+      'Как часто вы увеличиваете размер текста, чтобы легче читать?',
+      'Оқуды жеңілдету үшін мәтін өлшемін қаншалықты жиі үлкейтесіз?',
+      'How often do you increase text size to read more easily?'
+    ],
+
+    F
+
+  ],
+
+
+  /* 11 */
+
+  [
+
+    [
+      'Как часто вам трудно различать предметы вдали?',
+      'Алыстағы заттарды ажырату қаншалықты жиі қиын болады?',
+      'How often do you have difficulty seeing distant objects?'
+    ],
+
+    F
+
+  ],
+
+
+  /* 12 */
+
+  [
+
+    [
+      'Как часто вам трудно читать текст вблизи?',
+      'Жақындағы мәтінді оқу қаншалықты жиі қиын болады?',
+      'How often do you have difficulty reading nearby text?'
+    ],
+
+    F
+
+  ],
+
+
+  /* 13 */
+
+  [
+
+    [
+      'Как часто за последние 7 дней вы ощущали усталость глаз?',
+      'Соңғы 7 күнде көзіңіз қаншалықты жиі шаршады?',
+      'How often have your eyes felt tired in the past 7 days?'
+    ],
+
+    F
+
+  ],
+
+
+  /* 14 */
+
+  [
+
+    [
+      'Как часто за последние 7 дней вы ощущали сухость или жжение в глазах?',
+      'Соңғы 7 күнде көздің құрғауы немесе ашуы қаншалықты жиі болды?',
+      'How often have you experienced dry or burning eyes in the past 7 days?'
+    ],
+
+    F
+
+  ],
+
+
+  /* 15 */
+
+  [
+
+    [
+      'Как часто яркий свет вызывает у вас дискомфорт?',
+      'Жарық сәуле қаншалықты жиі жайсыздық тудырады?',
+      'How often does bright light cause discomfort?'
+    ],
+
+    F
+
+  ],
+
+
+  /* 16 */
+
+  [
+
+    [
+      'Сколько часов вы обычно спите за сутки?',
+      'Тәулігіне әдетте қанша сағат ұйықтайсыз?',
+      'How many hours do you usually sleep per day?'
+    ],
+
+    [
+
+      [
+        'Менее 6 часов',
+        '6–8 часов',
+        'Более 8, до 10 часов',
+        'Более 10 часов'
+      ],
+
+      [
+        '6 сағаттан аз',
+        '6–8 сағат',
+        '8 сағаттан артық, 10 сағатқа дейін',
+        '10 сағаттан артық'
+      ],
+
+      [
+        'Under 6 hours',
+        '6–8 hours',
+        'Over 8, up to 10 hours',
+        'Over 10 hours'
+      ]
+
+    ]
+
+  ],
+
+
+  /* 17 */
+
+  [
+
+    [
+      'Сколько времени вы обычно проводите на открытом воздухе днем?',
+      'Күндіз ашық ауада әдетте қанша уақыт өткізесіз?',
+      'How much time do you usually spend outdoors during daylight?'
+    ],
+
+    [
+
+      [
+        'Менее 30 минут',
+        '30–60 минут',
+        'Более 60, до 120 минут',
+        'Более 120 минут'
+      ],
+
+      [
+        '30 минуттан аз',
+        '30–60 минут',
+        '60 минуттан артық, 120 минутқа дейін',
+        '120 минуттан артық'
+      ],
+
+      [
+        'Under 30 minutes',
+        '30–60 minutes',
+        'Over 60, up to 120 minutes',
+        'Over 120 minutes'
+      ]
+
+    ]
+
+  ],
+
+
+  /* 18 */
+
+  [
+
+    [
+      'Когда вы последний раз проверяли зрение у специалиста?',
+      'Көру қабілетіңізді маманға соңғы рет қашан тексерттіңіз?',
+      'When did you last have your vision checked by a professional?'
+    ],
+
+    [
+
+      [
+        'Менее года назад',
+        '1–2 года назад',
+        'Более 2 лет назад',
+        'Никогда',
+        'Не помню'
+      ],
+
+      [
+        'Бір жылдан аз уақыт бұрын',
+        '1–2 жыл бұрын',
+        '2 жылдан астам бұрын',
+        'Ешқашан',
+        'Есімде жоқ'
+      ],
+
+      [
+        'Less than a year ago',
+        '1–2 years ago',
+        'More than 2 years ago',
+        'Never',
+        'Cannot remember'
+      ]
+
+    ]
+
+  ],
+
+
+  /* 19 */
+
+  [
+
+    [
+      'Как часто проблемы со зрением мешают вашей учебе, работе или повседневной жизни?',
+      'Көру мәселелері оқуға, жұмысқа немесе күнделікті өмірге қаншалықты жиі кедергі келтіреді?',
+      'How often do vision problems interfere with study, work or daily life?'
+    ],
+
+    F
+
+  ],
+
+
+  /* 20 */
+
+  [
+
+    [
+      'Хотели бы вы больше узнать о здоровье глаз?',
+      'Көз денсаулығы туралы көбірек білгіңіз келе ме?',
+      'Would you like to learn more about eye health?'
+    ],
+
+    Y
+
   ]
 
 ];
 
 
-/* НАСТРОЙКИ */
-
-let lang = 0;
-let step = 0;
-let answers = {};
-let records = [];
-let done = false;
-let filter = 'all';
-let chartType = 'bar';
-
-const tr = (r,k,e) => [r,k,e][lang];
-
-const $ = id => document.getElementById(id);
-
-
-/* ПЕРЕВОД ВСЕГО САЙТА */
+/* ПЕРЕВОДЫ ВСЕГО САЙТА */
 
 const words = {
 
+  logoSub: [
+    'ИССЛЕДОВАНИЕ ЗРЕНИЯ',
+    'КӨРУДІ ЗЕРТТЕУ',
+    'VISION RESEARCH'
+  ],
+
   tag: [
-    'НАУЧНО-ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ',
-    'ҒЫЛЫМИ-ЗЕРТТЕУ ЖОБАСЫ',
-    'SCIENTIFIC RESEARCH PROJECT'
+    'ИССЛЕДОВАНИЕ ПРОБЛЕМ СО ЗРЕНИЕМ',
+    'КӨРУ ҚАБІЛЕТІНІҢ БҰЗЫЛЫСТАРЫН ЗЕРТТЕУ',
+    'RESEARCH ON VISION PROBLEMS'
   ],
 
   head: [
-    'Посмотри на мир',
-    'Әлемге',
-    'See the world'
+    'ПОСМОТРИ НА МИР',
+    'ӘЛЕМГЕ',
+    'SEE THE WORLD'
   ],
 
   accent: [
-    'иначе.',
-    'басқаша қара.',
-    'differently.'
+    'ИНАЧЕ.',
+    'БАСҚАША ҚАРА.',
+    'DIFFERENTLY.'
   ],
 
   intro: [
-    'Исследование состояния зрения и зрительной нагрузки. Каждый взгляд имеет значение.',
-    'Көру қабілетін және көзге түсетін жүктемені зерттеу.',
-    'A study of vision and visual strain. Every perspective matters.'
+    'Как повседневные привычки связаны с нашим зрением? Стань частью научного исследования.',
+    'Күнделікті әдеттер көру қабілетімен қалай байланысты? Ғылыми зерттеуге қатыс.',
+    'How are daily habits related to vision? Take part in our research.'
   ],
 
   start: [
-    'Пройти опрос →',
-    'Сауалнамаға қатысу →',
-    'Take the survey →'
+    'Пройти опрос ↗',
+    'Сауалнамаға қатысу ↗',
+    'Take the survey ↗'
   ],
 
   more: [
     'Подробнее',
     'Толығырақ',
     'Learn more'
+  ],
+
+  mission: [
+    'НАУКА · ЗРЕНИЕ · БУДУЩЕЕ',
+    'ҒЫЛЫМ · КӨРУ · БОЛАШАҚ',
+    'SCIENCE · VISION · FUTURE'
   ],
 
   scroll: [
@@ -1097,21 +1876,21 @@ const words = {
   ],
 
   about: [
-    '01 / О ПРОЕКТЕ',
-    '01 / ЖОБА ТУРАЛЫ',
-    '01 / ABOUT'
+    'О ПРОЕКТЕ',
+    'ЖОБА ТУРАЛЫ',
+    'ABOUT'
   ],
 
   aboutTitle: [
-    'Мир начинается с твоего взгляда.',
-    'Әлем сенің көзқарасыңнан басталады.',
-    'The world begins with your vision.'
+    'Будущее начинается с твоего взгляда.',
+    'Болашақ сенің көзқарасыңнан басталады.',
+    'The future begins with your vision.'
   ],
 
   aboutText: [
-    'Изучаем состояние зрения, зрительную нагрузку и привычки использования электронных устройств среди людей разных возрастов.',
-    'Әртүрлі жас топтарының көру қабілетін және электрондық құрылғыларды пайдалану әдеттерін зерттейміз.',
-    'Exploring vision, visual strain and device use across age groups.'
+    'Мы исследуем состояние зрения, цифровые привычки, зрительные симптомы и условия учебы и работы среди людей разных возрастов.',
+    'Әртүрлі жас топтарындағы көру қабілетін, цифрлық әдеттерді, белгілерді және оқу мен жұмыс жағдайларын зерттейміз.',
+    'We study vision, digital habits, visual symptoms and learning and working conditions across age groups.'
   ],
 
   questions: [
@@ -1126,66 +1905,99 @@ const words = {
     'Languages'
   ],
 
-  age: [
-    'Возраст участников',
-    'Қатысушылардың жасы',
-    'Participant age'
+  groups: [
+    'Возрастные группы',
+    'Жас топтары',
+    'Age groups'
   ],
 
-  research: [
-    '02 / ИССЛЕДОВАНИЕ',
-    '02 / ЗЕРТТЕУ',
-    '02 / RESEARCH'
+  focus: [
+    'В ФОКУСЕ ИССЛЕДОВАНИЯ',
+    'ЗЕРТТЕУ НАЗАРЫНДА',
+    'RESEARCH FOCUS'
+  ],
+
+  screen: [
+    'Экранное время',
+    'Экран уақыты',
+    'Screen time'
+  ],
+
+  health: [
+    'Здоровье глаз',
+    'Көз денсаулығы',
+    'Eye health'
+  ],
+
+  habits: [
+    'Привычки',
+    'Әдеттер',
+    'Habits'
+  ],
+
+  prevention: [
+    'Профилактика',
+    'Алдын алу',
+    'Prevention'
+  ],
+
+  survey: [
+    'АНКЕТА',
+    'САУАЛНАМА',
+    'SURVEY'
   ],
 
   surveyTitle: [
-    'Твой ответ имеет значение.',
-    'Сенің жауабың маңызды.',
-    'Your answer matters.'
+    'Твой взгляд. Твой вклад.',
+    'Сенің көзқарасың. Сенің үлесің.',
+    'Your vision. Your contribution.'
   ],
 
-  voluntary: [
-    'Участие добровольное. Опрос не является медицинской диагностикой. Для проверки прототипа используйте условные ответы.',
-    'Қатысу ерікті. Сауалнама медициналық диагностика емес. Үлгіні тексеру үшін шартты жауаптарды пайдаланыңыз.',
-    'Participation is voluntary. This is not a medical diagnosis. Use fictional answers to test the prototype.'
+  notice: [
+    'Участие добровольное. Это демонстрационный опрос — используй условные ответы.',
+    'Қатысу ерікті. Бұл сынақ сауалнамасы — шартты жауаптарды қолдан.',
+    'Participation is voluntary. This is a demo survey — use fictional answers.'
   ],
 
   stats: [
-    '03 / СТАТИСТИКА',
-    '03 / СТАТИСТИКА',
-    '03 / STATISTICS'
+    'АНАЛИТИКА',
+    'ТАЛДАУ',
+    'ANALYTICS'
   ],
 
   statsTitle: [
-    'Исследование в цифрах.',
-    'Зерттеу сандармен.',
-    'Research in numbers.'
+    'Зрение в цифрах.',
+    'Көру қабілеті сандармен.',
+    'Vision in numbers.'
   ],
 
   demo: [
-    'Демонстрационная статистика. Исходные 60 анкет вымышлены.',
-    'Сынақ статистикасы. Бастапқы 60 сауалнама ойдан шығарылған.',
-    'Demo statistics. The initial 60 responses are fictional.'
+    '60 вымышленных анкет для демонстрации интерфейса. Это не реальные результаты исследования.',
+    'Интерфейсті көрсету үшін 60 ойдан шығарылған сауалнама. Бұл нақты зерттеу нәтижелері емес.',
+    '60 fictional responses to demonstrate the interface. These are not actual research results.'
   ]
 
 };
 
 
-/* ДЕМОНСТРАЦИОННЫЕ АНКЕТЫ */
+/* 60 ДЕМОНСТРАЦИОННЫХ АНКЕТ */
 
 const demo = Array.from(
+
   {length:60},
+
   (_,i) => Object.fromEntries(
 
     q.map((item,j) => [
 
       j,
 
-      j === 4
+      j === 3
 
         ? [(i+j)%9]
 
         : (i*(j+1)+Math.floor(i/7)+j)
+
           % item[1][0].length
 
     ])
@@ -1202,7 +2014,9 @@ function go(id) {
   $(id).scrollIntoView({
 
     behavior: matchMedia(
+
       '(prefers-reduced-motion: reduce)'
+
     ).matches ? 'auto' : 'smooth'
 
   });
@@ -1210,17 +2024,26 @@ function go(id) {
 }
 
 
-/* ОТОБРАЖЕНИЕ ОПРОСА */
+/* ОТОБРАЖЕНИЕ АНКЕТЫ */
 
-function render(animate = true) {
+function render(anim = true) {
 
-  const b = $('question');
+  const b = $('quiz');
+
 
   if(done) {
 
     b.innerHTML = `
 
-      <h2>
+      <small>20 / 20 · 100%</small>
+
+      <div class="bar" style="margin-top:14px">
+
+        <div class="fill" style="width:100%"></div>
+
+      </div>
+
+      <h2 class="gradient">
 
         ${tr(
           'Спасибо за участие!',
@@ -1233,9 +2056,9 @@ function render(animate = true) {
       <p>
 
         ${tr(
-          'Тестовая анкета добавлена в демонстрационную статистику.',
-          'Сынақ сауалнамасы үлгі статистикасына қосылды.',
-          'Your test response was added to the demo statistics.'
+          'Тестовая анкета добавлена в статистику.',
+          'Сынақ сауалнамасы статистикаға қосылды.',
+          'Your test response was added.'
         )}
 
       </p>
@@ -1255,7 +2078,9 @@ function render(animate = true) {
     $('again').onclick = () => {
 
       step = 0;
+
       answers = {};
+
       done = false;
 
       render();
@@ -1266,14 +2091,15 @@ function render(animate = true) {
 
   }
 
+
   const p = Object.keys(answers).length * 5;
+
 
   b.innerHTML = `
 
-    <div class="row"
-      style="color:var(--accent);font-size:12px">
+    <div class="flex">
 
-      <span>
+      <small>
 
         ${tr(
           'ВОПРОС',
@@ -1281,32 +2107,36 @@ function render(animate = true) {
           'QUESTION'
         )}
 
-        ${step+1} / 20
+        ${String(step+1).padStart(2,'0')} / 20
 
-      </span>
+      </small>
 
-      <span>${p}%</span>
+      <b class="accent">${p}%</b>
 
     </div>
 
-    <div class="bar" style="margin-top:12px">
+
+    <div class="bar" style="margin:15px 0">
 
       <div class="fill" style="width:${p}%"></div>
 
     </div>
 
+
     <div style="${
-      animate ? 'animation:focus .45s both' : ''
+      anim ? 'animation:appear .45s both' : ''
     }">
+
 
       <h3>${q[step][0][lang]}</h3>
 
-      ${step === 4 ? `
+
+      ${step === 3 ? `
 
         <p>
 
           ${tr(
-            'Можно выбрать несколько вариантов',
+            'Можно выбрать несколько ответов',
             'Бірнеше жауап таңдауға болады',
             'Select multiple answers'
           )}
@@ -1315,22 +2145,26 @@ function render(animate = true) {
 
       ` : ''}
 
+
       <div id="options"></div>
 
     </div>
 
-    <div class="row"
-      style="margin-top:24px">
+
+    <div class="flex" style="margin-top:23px">
+
 
       <button id="back"
+
         ${step === 0 ? 'disabled' : ''}>
 
         ← ${tr('Назад','Артқа','Back')}
 
       </button>
 
-      <button id="next"
-        class="primary"
+
+      <button id="next" class="primary"
+
         ${answers[step] === undefined
           ? 'disabled' : ''}>
 
@@ -1344,44 +2178,56 @@ function render(animate = true) {
 
       </button>
 
+
     </div>
 
   `;
 
 
+/* ВЫБОР ОТВЕТОВ */
+
   q[step][1][lang].forEach((opt,i) => {
 
-    const el = document.createElement('button');
 
-    const selected = step === 4
+    const selected = step === 3
 
       ? (answers[step] || []).includes(i)
 
       : answers[step] === i;
 
+
+    const el = document.createElement('button');
+
+
     el.className = 'option' +
+
       (selected ? ' chosen' : '');
+
 
     el.textContent =
 
-      (selected
+      (selected ? '✓  '
 
-        ? '✓  '
+      : step === 3 ? '□  ' : '○  ') + opt;
 
-        : step === 4 ? '□  ' : '○  '
-
-      ) + opt;
 
     el.setAttribute(
+
       'aria-pressed',
+
       String(selected)
+
     );
+
 
     el.onclick = () => {
 
-      if(step === 4) {
+
+      if(step === 3) {
+
 
         let a = answers[step] || [];
+
 
         a = a.includes(i)
 
@@ -1393,6 +2239,7 @@ function render(animate = true) {
 
             : [...a.filter(v => v < 7),i];
 
+
         if(a.length) {
 
           answers[step] = a;
@@ -1403,22 +2250,30 @@ function render(animate = true) {
 
         }
 
+
       } else {
 
         answers[step] = i;
 
       }
 
+
       render(false);
+
 
     };
 
+
     $('options').appendChild(el);
+
 
   });
 
 
+/* НАЗАД */
+
   $('back').onclick = () => {
+
 
     if(step > 0) {
 
@@ -1428,26 +2283,35 @@ function render(animate = true) {
 
     }
 
+
   };
 
 
+/* ДАЛЕЕ */
+
   $('next').onclick = () => {
+
 
     if(answers[step] === undefined) return;
 
+
     if(step < 19) {
+
 
       step++;
 
       render();
 
-    } else {
 
-      if(Object.keys(answers).length !== 20) return;
+    } else if(Object.keys(answers).length === 20) {
+
 
       records.push(
+
         JSON.parse(JSON.stringify(answers))
+
       );
+
 
       done = true;
 
@@ -1457,9 +2321,12 @@ function render(animate = true) {
 
       go('stats');
 
+
     }
 
+
   };
+
 
 }
 
@@ -1468,15 +2335,15 @@ function render(animate = true) {
 
 const colors = [
 
-  '#219caf',
-  '#5686bc',
-  '#66b2a0',
-  '#c4a35f',
-  '#9d87c6',
-  '#c17b86',
-  '#7a9ba9',
-  '#84929e',
-  '#60727b'
+  '#3f9ee3',
+  '#8b70d6',
+  '#38b9b3',
+  '#586fd6',
+  '#bd80db',
+  '#d3a451',
+  '#80a2b8',
+  '#c0759a',
+  '#798bb1'
 
 ];
 
@@ -1485,53 +2352,73 @@ const colors = [
 
 function stats() {
 
+
   const all = [...demo,...records];
+
 
   const data = all.filter(r =>
 
-    filter === 'all'
+    age === 'all'
 
-    || r[0] === Number(filter)
+    || r[0] === Number(age)
 
   );
 
+
   const b = $('results');
+
 
   b.innerHTML = `
 
+
     <div class="panel">
 
-      <div style="
-        font-size:52px;
-        font-weight:300;
-        color:var(--accent)
+
+      <div class="flex">
+
+
+        <small>
+
+          ${tr(
+            'ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ',
+            'СЫНАҚ ДЕРЕКТЕРІ',
+            'DEMO DATA'
+          )}
+
+        </small>
+
+
+        <span class="accent">◉</span>
+
+
+      </div>
+
+
+      <div class="gradient" style="
+        font-size:72px;
+        font-weight:350;
+        letter-spacing:-4px;
+        line-height:1.2
       ">
 
         ${all.length}
 
       </div>
 
-      <p>
-
-        ${tr(
-          'Анкет в демонстрации',
-          'Үлгідегі сауалнамалар',
-          'Demo responses'
-        )}
-
-      </p>
 
       <p>
 
         ${tr(
-          'Добавлено при проверке',
-          'Тексеру кезінде қосылды',
-          'Added during testing'
-        )}: ${records.length}
+          'Всего тестовых анкет',
+          'Барлық сынақ сауалнамалары',
+          'Total test responses'
+        )} · +${records.length}
 
       </p>
+
 
       <select id="ageFilter" style="width:100%">
+
 
         <option value="all">
 
@@ -1543,13 +2430,16 @@ function stats() {
 
         </option>
 
+
         ${q[0][1][lang].map((v,i) =>
 
           `<option value="${i}">${v}</option>`
 
         ).join('')}
 
+
       </select>
+
 
       <p>
 
@@ -1561,11 +2451,13 @@ function stats() {
 
       </p>
 
-      <div class="actions">
+
+      <div class="flex">
+
 
         <button id="bars"
-          class="${chartType === 'bar'
-            ? 'active' : ''}">
+
+          class="${chart === 'bar' ? 'active' : ''}">
 
           ${tr(
             'Столбчатые',
@@ -1575,9 +2467,10 @@ function stats() {
 
         </button>
 
+
         <button id="pies"
-          class="${chartType === 'pie'
-            ? 'active' : ''}">
+
+          class="${chart === 'pie' ? 'active' : ''}">
 
           ${tr(
             'Круговые',
@@ -1587,18 +2480,22 @@ function stats() {
 
         </button>
 
+
       </div>
 
+
     </div>
+
 
   `;
 
 
-  $('ageFilter').value = filter;
+  $('ageFilter').value = age;
+
 
   $('ageFilter').onchange = e => {
 
-    filter = e.target.value;
+    age = e.target.value;
 
     stats();
 
@@ -1607,7 +2504,7 @@ function stats() {
 
   $('bars').onclick = () => {
 
-    chartType = 'bar';
+    chart = 'bar';
 
     stats();
 
@@ -1616,7 +2513,7 @@ function stats() {
 
   $('pies').onclick = () => {
 
-    chartType = 'pie';
+    chart = 'pie';
 
     stats();
 
@@ -1640,99 +2537,134 @@ function stats() {
   ];
 
 
+/* ДИАГРАММЫ ПО КАЖДОМУ ВОПРОСУ */
+
   q.forEach((item,i) => {
 
-    const card = document.createElement('div');
 
-    card.className = 'panel';
+    const c = document.createElement('div');
 
-    card.style.marginTop = '16px';
 
-    card.innerHTML = `
+    c.className = 'panel';
 
-      <h3>${i+1}. ${item[0][lang]}</h3>
+
+    c.innerHTML = `
+
+
+      <small>
+
+        ${String(i+1).padStart(2,'0')} / 20
+
+      </small>
+
+
+      <h3>${item[0][lang]}</h3>
+
 
     `;
 
 
     const counts = item[1][lang].map((_,j) =>
 
+
       data.filter(r =>
 
-        i === 4
+
+        i === 3
 
           ? r[i].includes(j)
 
           : r[i] === j
 
+
       ).length
+
 
     );
 
 
-    /* КРУГОВЫЕ ДИАГРАММЫ */
+/* КРУГОВЫЕ ДИАГРАММЫ */
 
-    if(chartType === 'pie'
-      && i !== 4
+    if(chart === 'pie'
+
+      && i !== 3
+
       && data.length) {
+
 
       let at = 0;
 
+
       const stops = counts.map((n,j) => {
 
-        const start = at;
 
-        at += n / data.length * 100;
+        const prev = at;
 
-        return `${colors[j]} ${start}% ${at}%`;
+
+        at += 100 * n / data.length;
+
+
+        return `${colors[j]} ${prev}% ${at}%`;
+
 
       });
 
 
-      card.insertAdjacentHTML(
+      c.insertAdjacentHTML(
 
         'beforeend',
 
         `
 
+
         <div style="
-          width:155px;
-          height:155px;
+          height:180px;
+          width:180px;
+          margin:25px auto;
           border-radius:50%;
-          background:conic-gradient(${stops.join(',')});
-          margin:20px auto;
+          background:conic-gradient(
+            ${stops.join(',')}
+          );
           display:grid;
           place-items:center;
+          box-shadow:0 0 25px #6385ff22
         ">
 
+
           <div style="
-            width:100px;
-            height:100px;
-            background:var(--panel);
+            height:130px;
+            width:130px;
             border-radius:50%;
+            background:var(--panel);
             display:grid;
             place-items:center;
-            font-size:24px;
+            font-size:32px;
+            color:var(--accent)
           ">
 
             ${data.length}
 
           </div>
 
+
         </div>
+
 
         `
 
       );
 
+
     }
 
 
-    /* ПРОЦЕНТЫ И СТОЛБЧАТЫЕ ДИАГРАММЫ */
+/* ПРОЦЕНТЫ И СТОЛБЧАТЫЕ ДИАГРАММЫ */
 
     item[1][lang].forEach((opt,j) => {
 
+
       const n = counts[j];
+
 
       const p = data.length
 
@@ -1749,48 +2681,62 @@ function stats() {
 
         n,
 
-        p.toFixed(1)
+        data.length ? p.toFixed(1) : ''
 
       ]);
 
 
-      card.insertAdjacentHTML(
+      c.insertAdjacentHTML(
 
         'beforeend',
 
         `
 
+
         <div class="statline">
+
 
           <span>${opt}</span>
 
-          <span>${n} · ${p.toFixed(1)}%</span>
+
+          <span>
+
+            ${n} · ${data.length
+
+              ? p.toFixed(1)+'%'
+
+              : '—'}
+
+          </span>
+
 
         </div>
+
 
         <div class="bar">
 
-          <div class="fill"
 
-            style="
-              width:${p}%;
-              background:${colors[j]};
-            ">
+          <div class="fill" style="
+            width:${p}%;
+            background:${colors[j]}
+          "></div>
 
-          </div>
 
         </div>
+
 
         `
 
       );
 
+
     });
 
 
-    if(i === 4) {
+    if(i === 3) {
 
-      card.insertAdjacentHTML(
+
+      c.insertAdjacentHTML(
 
         'beforeend',
 
@@ -1806,37 +2752,46 @@ function stats() {
 
       );
 
+
     }
 
-    b.appendChild(card);
+
+    b.appendChild(c);
+
 
   });
 
 
-  /* ВЫГРУЗКА СТАТИСТИКИ В EXCEL */
+/* СКАЧИВАНИЕ СТАТИСТИКИ ДЛЯ EXCEL */
 
   const ex = document.createElement('button');
 
-  ex.style.marginTop = '22px';
+
+  ex.className = 'primary';
+
 
   ex.textContent = tr(
 
-    'Таблица для Excel',
+    'Таблица для Excel ↓',
 
-    'Excel кестесі',
+    'Excel кестесі ↓',
 
-    'Excel table'
+    'Excel table ↓'
 
   );
 
 
   ex.onclick = () => {
 
+
     const csv = '\uFEFF' +
+
 
       rows.map(row =>
 
+
         row.map(value =>
+
 
           '"' +
 
@@ -1844,7 +2799,9 @@ function stats() {
 
           '"'
 
+
         ).join(';')
+
 
       ).join('\r\n');
 
@@ -1860,32 +2817,50 @@ function stats() {
 
     const url = URL.createObjectURL(blob);
 
+
     const a = document.createElement('a');
+
 
     a.href = url;
 
+
     a.download = 'eye-study-demo-statistics.csv';
+
 
     document.body.appendChild(a);
 
+
     a.click();
+
 
     a.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url),1000);
+
+    setTimeout(
+
+      () => URL.revokeObjectURL(url),
+
+      1000
+
+    );
+
 
   };
 
+
   b.appendChild(ex);
+
 
 }
 
 
-/* ПЕРЕКЛЮЧЕНИЕ ЯЗЫКОВ */
+/* ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА */
 
 function setLanguage(n) {
 
+
   lang = n;
+
 
   document.documentElement.lang =
 
@@ -1896,16 +2871,23 @@ function setLanguage(n) {
 
     .forEach(button => {
 
+
       const active =
 
         Number(button.dataset.lang) === lang;
 
+
       button.classList.toggle('active',active);
 
+
       button.setAttribute(
+
         'aria-pressed',
+
         String(active)
+
       );
+
 
     });
 
@@ -1914,9 +2896,11 @@ function setLanguage(n) {
 
     .forEach(element => {
 
+
       element.textContent =
 
         words[element.dataset.t][lang];
+
 
     });
 
@@ -1926,9 +2910,13 @@ function setLanguage(n) {
     'aria-label',
 
     tr(
+
       'Сменить тему',
+
       'Тақырыпты ауыстыру',
+
       'Switch theme'
+
     )
 
   );
@@ -1936,33 +2924,41 @@ function setLanguage(n) {
 
   try {
 
+
     localStorage.setItem(
 
-      'eye-study-language',
+      'future-vision-language',
 
       String(lang)
 
     );
+
 
   } catch(error) {}
 
 
   render(false);
 
+
   stats();
+
 
 }
 
 
+/* КНОПКИ ЯЗЫКОВ */
+
 document.querySelectorAll('[data-lang]')
 
   .forEach(button => {
+
 
     button.onclick = () => {
 
       setLanguage(Number(button.dataset.lang));
 
     };
+
 
   });
 
@@ -1973,44 +2969,53 @@ document.querySelectorAll('[data-go]')
 
   .forEach(button => {
 
-    button.onclick = () => {
 
-      go(button.dataset.go);
+    button.onclick = () => go(button.dataset.go);
 
-    };
 
   });
 
 
-/* СВЕТЛАЯ И ТЕМНАЯ ТЕМЫ */
+/* ПЕРЕКЛЮЧЕНИЕ ТЕМЫ */
 
 function setTheme(light) {
 
+
   document.body.classList.toggle('light',light);
+
 
   $('theme').textContent = light ? '☾' : '☀';
 
+
   $('theme').setAttribute(
+
     'aria-pressed',
+
     String(light)
+
   );
+
 
   try {
 
+
     localStorage.setItem(
 
-      'eye-study-theme',
+      'future-vision-theme',
 
       light ? 'light' : 'dark'
 
     );
 
+
   } catch(error) {}
+
 
 }
 
 
 $('theme').onclick = () => {
+
 
   setTheme(
 
@@ -2018,18 +3023,21 @@ $('theme').onclick = () => {
 
   );
 
+
 };
 
 
-/* ЗАПОМИНАНИЕ ЯЗЫКА И ТЕМЫ */
+/* СОХРАНЕНИЕ ЯЗЫКА И ТЕМЫ */
 
 try {
 
+
   const savedLang = Number(
 
-    localStorage.getItem('eye-study-language')
+    localStorage.getItem('future-vision-language')
 
   );
+
 
   if([0,1,2].includes(savedLang)) {
 
@@ -2040,11 +3048,12 @@ try {
 
   setTheme(
 
-    localStorage.getItem('eye-study-theme')
+    localStorage.getItem('future-vision-theme')
 
     === 'light'
 
   );
+
 
 } catch(error) {}
 
@@ -2055,31 +3064,46 @@ if(
 
   'IntersectionObserver' in window
 
-  && !matchMedia(
+  &&
+
+  !matchMedia(
+
     '(prefers-reduced-motion: reduce)'
+
   ).matches
 
 ) {
 
+
   const observer = new IntersectionObserver(
+
 
     entries => {
 
+
       entries.forEach(entry => {
+
 
         if(entry.isIntersecting) {
 
+
           entry.target.classList.add('visible');
+
 
           observer.unobserve(entry.target);
 
+
         }
+
 
       });
 
+
     },
 
-    {threshold:.02}
+
+    {threshold:.005}
+
 
   );
 
@@ -2089,2119 +3113,8 @@ if(
 
   document.querySelectorAll('.reveal')
 
-    .forEach(element => {
+    .forEach(element => observer.observe(element));
 
-      observer.observe(element);
-
-    });
-
-}
-
-
-/* ЗАПУСК САЙТА */
-
-setLanguage(lang);
-
-</script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EYE STUDY</title>
-
-<style>
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  --bg: #080b0d;
-  --fg: #f2f5f6;
-  --muted: #b4c2c9;
-  --accent: #39b9cc;
-  --panel: #111b20;
-  --border: #293b42;
-  --rgb: 8,11,13;
-
-  color: var(--fg);
-  background: var(--bg);
-  font-family: Arial, sans-serif;
-  transition: background .5s, color .5s;
-  color-scheme: dark;
-}
-
-/* СВЕТЛАЯ ТЕМА */
-
-body.light {
-  --bg: #f8fafb;
-  --fg: #14262e;
-  --muted: #40535d;
-  --accent: #08748a;
-  --panel: #ffffff;
-  --border: #c5d6dc;
-  --rgb: 248,250,251;
-
-  color-scheme: light;
-}
-
-/* ГЛАВНЫЙ ЭКРАН */
-
-.hero {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding: 110px 8% 120px;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-/* ФОТОГРАФИЯ ГЛАЗА */
-
-.photo {
-  position: absolute;
-  inset: 0 0 0 16%;
-  z-index: -2;
-  object-fit: cover;
-  object-position: 65% center;
-  width: 84%;
-  height: 100%;
-  animation: eyeZoom 22s ease-in-out infinite alternate;
-}
-
-/* ПЛАВНЫЙ ПЕРЕХОД ФОТО В ФОН */
-
-.shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  background:
-
-    linear-gradient(
-      90deg,
-      var(--bg) 0%,
-      rgba(var(--rgb),.98) 15%,
-      rgba(var(--rgb),.8) 30%,
-      rgba(var(--rgb),.15) 72%,
-      rgba(var(--rgb),.05)
-    ),
-
-    linear-gradient(
-      0deg,
-      var(--bg),
-      transparent 30%
-    );
-
-  transition: background .5s;
-}
-
-/* ВЕРХНЕЕ МЕНЮ */
-
-nav {
-  position: absolute;
-  top: 25px;
-  left: 7%;
-  right: 7%;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  font-weight: 700;
-  letter-spacing: 2px;
-  font-size: 20px;
-}
-
-.controls {
-  display: flex;
-  gap: 5px;
-}
-
-nav button {
-  padding: 8px 10px;
-  font-size: 12px;
-}
-
-/* ШРИФТЫ */
-
-h1 {
-  font-size: clamp(36px,7vw,90px);
-  font-weight: 500;
-  letter-spacing: -.055em;
-  line-height: 1.05;
-  margin: 20px 0;
-}
-
-h2 {
-  font-size: clamp(28px,5vw,60px);
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.13;
-  margin: 20px 0;
-}
-
-h3 {
-  font-size: 23px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.75;
-}
-
-small {
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 600;
-}
-
-.accent {
-  color: var(--accent);
-}
-
-/* КНОПКИ */
-
-button, select {
-  font: inherit;
-  font-size: 14px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--fg);
-  border-radius: 7px;
-  padding: 12px 17px;
-  cursor: pointer;
-  transition: background .3s,
-              border .3s,
-              transform .3s;
-}
-
-button:hover {
-  border-color: var(--accent);
-}
-
-button:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-button.primary,
-button.active {
-  background: #087e92;
-  color: white;
-  border-color: #087e92;
-}
-
-button:disabled {
-  opacity: .35;
-  cursor: default;
-}
-
-.intro {
-  max-width: 530px;
-  animation: focus 1.2s both;
-}
-
-.intro p {
-  max-width: 380px;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 26px;
-}
-
-/* ДВИЖУЩАЯСЯ СТРЕЛКА */
-
-.down {
-  position: absolute;
-  bottom: 23px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  background: none;
-  border: 0;
-  text-align: center;
-  min-width: 145px;
-}
-
-.chevron {
-  width: 13px;
-  height: 13px;
-  display: block;
-
-  border-bottom: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
-
-  margin: 12px auto;
-
-  animation: bounce 1.8s infinite ease-in-out;
-}
-
-/* РАЗДЕЛЫ САЙТА */
-
-.section {
-  padding: 100px 8%;
-  min-height: 350px;
-  max-width: 1300px;
-  margin: auto;
-}
-
-/* ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА */
-
-.motion .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  filter: blur(6px);
-
-  transition:
-    opacity 1s,
-    transform 1s,
-    filter 1s;
-}
-
-.motion .reveal.visible {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-/* КАРТОЧКИ */
-
-.panel {
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel);
-  transition: background .5s;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* ОПРОС */
-
-.option {
-  display: block;
-  text-align: left;
-  width: 100%;
-  margin: 8px 0;
-  padding: 14px;
-}
-
-.option.chosen {
-  border-color: var(--accent);
-  box-shadow: inset 3px 0 var(--accent);
-  color: var(--fg);
-}
-
-/* ПОЛОСА ПРОГРЕССА */
-
-.bar {
-  height: 6px;
-  background: var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  background: var(--accent);
-  transition: width .4s;
-}
-
-/* СТАТИСТИКА */
-
-.statline {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 14px;
-  margin: 14px 0 7px;
-}
-
-.statline span:last-child {
-  white-space: nowrap;
-}
-
-/* НИЖНЯЯ ЧАСТЬ САЙТА */
-
-footer {
-  padding: 35px 8%;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* АНИМАЦИИ */
-
-@keyframes eyeZoom {
-
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(1.07);
-  }
-
-}
-
-@keyframes bounce {
-
-  0%,100% {
-    transform: translateY(0) rotate(45deg);
-  }
-
-  50% {
-    transform: translateY(8px) rotate(45deg);
-  }
-
-}
-
-@keyframes focus {
-
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-    filter: blur(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-
-}
-
-/* МОБИЛЬНАЯ ВЕРСИЯ */
-
-@media(max-width:650px) {
-
-  .hero {
-    align-items: flex-end;
-    padding: 130px 7% 120px;
-    min-height: max(720px,100svh);
-  }
-
-  .photo {
-    inset: 0;
-    width: 100%;
-    object-position: 65% top;
-  }
-
-  .shade {
-
-    background:
-
-      linear-gradient(
-        0deg,
-        var(--bg) 3%,
-        rgba(var(--rgb),.96) 30%,
-        rgba(var(--rgb),.15) 72%,
-        rgba(var(--rgb),.6)
-      );
-
-  }
-
-  .section {
-    padding: 60px 6%;
-  }
-
-  .panel {
-    padding: 18px;
-  }
-
-  h1 {
-    font-size: clamp(34px,10vw,65px);
-  }
-
-  .logo {
-    font-size: 16px;
-  }
-
-  nav button {
-    padding: 7px 9px;
-  }
-
-}
-
-@media(prefers-reduced-motion:reduce) {
-
-  * {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .motion .reveal {
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
-
-  .chevron {
-    transform: rotate(45deg);
-  }
-
-}
-
-</style>
-</head>
-
-<body>
-
-<!-- ГЛАВНАЯ СТРАНИЦА -->
-
-<header class="hero">
-
-  <img class="photo"
-    alt=""
-    src="https://images.unsplash.com/photo-1613575569208-b769cfe6f67a?auto=format&fit=crop&w=1800&q=85"
-    onerror="this.onerror=null;this.src='https://images.pexels.com/photos/9929043/pexels-photo-9929043.jpeg?auto=compress&cs=tinysrgb&w=1600'">
-
-  <div class="shade"></div>
-
-  <nav>
-
-    <div class="logo">
-
-      EYE <span class="accent">STUDY.</span>
-
-    </div>
-
-    <div class="controls">
-
-      <button data-lang="1">KZ</button>
-
-      <button data-lang="0" class="active">RU</button>
-
-      <button data-lang="2">EN</button>
-
-      <button id="theme" aria-label="Сменить тему">☀</button>
-
-    </div>
-
-  </nav>
-
-  <div class="intro">
-
-    <small data-t="tag">
-      НАУЧНО-ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ
-    </small>
-
-    <h1>
-
-      <span data-t="head">
-        Посмотри на мир
-      </span>
-
-      <br>
-
-      <span class="accent" data-t="accent">
-        иначе.
-      </span>
-
-    </h1>
-
-    <p data-t="intro">
-      Исследование состояния зрения и зрительной
-      нагрузки. Каждый взгляд имеет значение.
-    </p>
-
-    <div class="actions">
-
-      <button class="primary"
-        data-t="start"
-        data-go="survey">
-        Пройти опрос →
-      </button>
-
-      <button
-        data-t="more"
-        data-go="about">
-        Подробнее
-      </button>
-
-    </div>
-
-  </div>
-
-  <button class="down" data-go="about">
-
-    <small data-t="scroll">
-      ЛИСТАЙ ВНИЗ
-    </small>
-
-    <span class="chevron"></span>
-
-  </button>
-
-</header>
-
-
-<!-- О ПРОЕКТЕ -->
-
-<section class="section" id="about">
-
-  <div class="reveal">
-
-    <small data-t="about">
-      01 / О ПРОЕКТЕ
-    </small>
-
-    <h2 data-t="aboutTitle">
-      Мир начинается с твоего взгляда.
-    </h2>
-
-    <p data-t="aboutText">
-      Изучаем состояние зрения, зрительную нагрузку
-      и привычки использования электронных устройств
-      среди людей разных возрастов.
-    </p>
-
-    <div style="
-      display:flex;
-      justify-content:space-between;
-      gap:15px;
-      flex-wrap:wrap;
-      border-top:1px solid var(--border);
-      margin-top:35px;
-      padding-top:25px;
-    ">
-
-      <div>
-
-        <span class="accent"
-          style="font-size:40px;font-weight:300">
-          20
-        </span>
-
-        <p data-t="questions">Вопросов</p>
-
-      </div>
-
-      <div>
-
-        <span class="accent"
-          style="font-size:40px;font-weight:300">
-          03
-        </span>
-
-        <p data-t="languages">Языка</p>
-
-      </div>
-
-      <div>
-
-        <span class="accent"
-          style="font-size:40px;font-weight:300">
-          11+
-        </span>
-
-        <p data-t="age">Возраст участников</p>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ОПРОС -->
-
-<section class="section" id="survey">
-
-  <div class="reveal">
-
-    <small data-t="research">
-      02 / ИССЛЕДОВАНИЕ
-    </small>
-
-    <h2 data-t="surveyTitle">
-      Твой ответ имеет значение.
-    </h2>
-
-    <p data-t="voluntary">
-      Участие добровольное. Опрос не является
-      медицинской диагностикой.
-      Для проверки используйте условные ответы.
-    </p>
-
-    <div class="panel" id="question"></div>
-
-  </div>
-
-</section>
-
-
-<!-- СТАТИСТИКА -->
-
-<section class="section" id="stats">
-
-  <div class="reveal">
-
-    <small data-t="stats">
-      03 / СТАТИСТИКА
-    </small>
-
-    <h2 data-t="statsTitle">
-      Исследование в цифрах.
-    </h2>
-
-    <p data-t="demo">
-      Демонстрационная статистика.
-      Исходные 60 анкет вымышлены.
-    </p>
-
-    <div id="results"></div>
-
-  </div>
-
-</section>
-
-
-<!-- ПОДПИСЬ АВТОРА -->
-
-<footer>
-  EYE STUDY © 2026 — Апсаликова Амина
-</footer>
-
-
-<script>
-
-/* ВАРИАНТЫ ОТВЕТОВ */
-
-const f = [
-  ['Часто','Иногда','Редко','Никогда'],
-  ['Жиі','Кейде','Сирек','Ешқашан'],
-  ['Often','Sometimes','Rarely','Never']
-];
-
-const yn = [
-  ['Да','Нет'],
-  ['Иә','Жоқ'],
-  ['Yes','No']
-];
-
-const u = yn.map((a,i) => [
-  ...a,
-  ['Не знаю','Білмеймін','Not sure'][i]
-]);
-
-
-/* ВСЕ 20 ВОПРОСОВ */
-
-const q = [
-
-  [
-    [
-      'Сколько вам лет?',
-      'Жасыңыз нешеде?',
-      'How old are you?'
-    ],
-    [
-      [
-        '11–13 лет',
-        '14–16 лет',
-        '17–18 лет',
-        '19 лет и старше'
-      ],
-      [
-        '11–13 жас',
-        '14–16 жас',
-        '17–18 жас',
-        '19 жас және одан жоғары'
-      ],
-      [
-        '11–13 years',
-        '14–16 years',
-        '17–18 years',
-        '19 years and older'
-      ]
-    ]
-  ],
-
-  [
-    [
-      'Есть ли у вас проблемы со зрением?',
-      'Көру қабілетіңізде мәселелер бар ма?',
-      'Do you have vision problems?'
-    ],
-    u
-  ],
-
-  [
-    [
-      'Носите ли вы очки или контактные линзы для коррекции зрения?',
-      'Көруді түзету үшін көзілдірік немесе жанаспалы линза тағасыз ба?',
-      'Do you wear corrective glasses or contact lenses?'
-    ],
-    yn
-  ],
-
-  [
-    [
-      'Диагностировал ли у вас офтальмолог нарушение зрения или заболевание глаз?',
-      'Офтальмолог сізге көз ауруы немесе көру бұзылысы диагнозын қойды ма?',
-      'Has an ophthalmologist diagnosed you with a vision disorder or eye disease?'
-    ],
-    u
-  ],
-
-  [
-    [
-      'Какие нарушения зрения или заболевания глаз у вас диагностированы?',
-      'Сізге қандай көз аурулары немесе көру бұзылыстары диагнозы қойылған?',
-      'Which vision disorders or eye diseases have you been diagnosed with?'
-    ],
-    [
-      [
-        'Близорукость (миопия)',
-        'Дальнозоркость (гиперметропия)',
-        'Астигматизм',
-        'Катаракта',
-        'Глаукома',
-        'Синдром сухого глаза',
-        'Другое',
-        'Не знаю свой диагноз',
-        'Диагноза нет'
-      ],
-      [
-        'Миопия',
-        'Гиперметропия',
-        'Астигматизм',
-        'Катаракта',
-        'Глаукома',
-        'Құрғақ көз синдромы',
-        'Басқа',
-        'Диагнозымды білмеймін',
-        'Диагноз жоқ'
-      ],
-      [
-        'Myopia',
-        'Hyperopia',
-        'Astigmatism',
-        'Cataract',
-        'Glaucoma',
-        'Dry eye syndrome',
-        'Other',
-        'Unknown diagnosis',
-        'No diagnosis'
-      ]
-    ]
-  ],
-
-  [
-    [
-      'Как часто вы испытываете усталость глаз?',
-      'Көзіңіз қаншалықты жиі шаршайды?',
-      'How often do your eyes feel tired?'
-    ],
-    f
-  ],
-
-  [
-    [
-      'Как часто вы замечаете пятна, точки или «мушки» перед глазами?',
-      'Көзіңіздің алдында дақтар немесе нүктелер қаншалықты жиі пайда болады?',
-      'How often do you notice spots or floaters?'
-    ],
-    f
-  ],
-
-  [
-    [
-      'Как часто вы замечаете нечеткость или размытость зрения?',
-      'Көруіңіз қаншалықты жиі бұлыңғырланады?',
-      'How often do you experience blurred vision?'
-    ],
-    f
-  ],
-
-  [
-    [
-      'Сколько времени в среднем за день вы проводите перед экраном телефона, компьютера или планшета?',
-      'Күніне экран алдында орташа қанша уақыт өткізесіз?',
-      'How much time do you spend using screens per day on average?'
-    ],
-    [
-      [
-        'Менее 2 часов',
-        'От 2 до 4 часов',
-        'Более 4, до 6 часов',
-        'Более 6 часов'
-      ],
-      [
-        '2 сағаттан аз',
-        '2–4 сағат',
-        '4 сағаттан артық, 6 сағатқа дейін',
-        '6 сағаттан артық'
-      ],
-      [
-        'Under 2 hours',
-        '2–4 hours',
-        'Over 4, up to 6 hours',
-        'Over 6 hours'
-      ]
-    ]
-  ],
-
-  [
-    [
-      'Как часто вы используете электронные устройства в темноте?',
-      'Қараңғыда электрондық құрылғыларды қаншалықты жиі пайдаланасыз?',
-      'How often do you use electronic devices in the dark?'
-    ],
-    f
-  ],
-
-  [
-    [
-      'Как часто вы держите телефон на расстоянии менее 30 см от глаз?',
-      'Телефонды көзден 30 см-ден жақын қаншалықты жиі ұстайсыз?',
-      'How often do you hold your phone less than 30 cm from your eyes?'
-    ],
-    f.map((a,i) => [
-      ...a,
-      ['Не знаю','Білмеймін','Not sure'][i]
-    ])
-  ],
-
-  [
-    [
-      'Как часто у вас возникают головные боли после длительного использования электронных устройств?',
-      'Құрылғыларды ұзақ пайдаланғаннан кейін басыңыз қаншалықты жиі ауырады?',
-      'How often do you experience headaches after prolonged device use?'
-    ],
-    f
-  ],
-
-  [
-    [
-      'Как часто вы испытываете сухость, жжение или дискомфорт в глазах?',
-      'Көзіңізде құрғақтық, ашу немесе жайсыздық қаншалықты жиі болады?',
-      'How often do you experience eye dryness, burning or discomfort?'
-    ],
-    f
-  ],
-
-  [
-    [
-      'Делаете ли вы перерывы во время длительной работы с экраном?',
-      'Экранмен ұзақ жұмыс кезінде үзіліс жасайсыз ба?',
-      'Do you take breaks during prolonged screen use?'
-    ],
-    [
-      ['Да, регулярно','Иногда','Нет'],
-      ['Иә, үнемі','Кейде','Жоқ'],
-      ['Yes, regularly','Sometimes','No']
-    ]
-  ],
-
-  [
-    [
-      'Как часто вы выполняете упражнения для глаз?',
-      'Көз жаттығуларын қаншалықты жиі жасайсыз?',
-      'How often do you do eye exercises?'
-    ],
-    [
-      ['Регулярно','Иногда','Никогда'],
-      ['Үнемі','Кейде','Ешқашан'],
-      ['Regularly','Sometimes','Never']
-    ]
-  ],
-
-  [
-    [
-      'Как часто вы посещаете офтальмолога для проверки зрения?',
-      'Көру қабілетін тексеру үшін офтальмологқа қаншалықты жиі барасыз?',
-      'How often do you visit an ophthalmologist for an eye examination?'
-    ],
-    [
-      [
-        'Два раза в год или чаще',
-        'Один раз в год',
-        'Раз в несколько лет',
-        'Только при появлении жалоб',
-        'Никогда'
-      ],
-      [
-        'Жылына екі рет немесе жиі',
-        'Жылына бір рет',
-        'Бірнеше жылда бір рет',
-        'Шағымдар болғанда ғана',
-        'Ешқашан'
-      ],
-      [
-        'Twice a year or more',
-        'Once a year',
-        'Every few years',
-        'Only when symptoms occur',
-        'Never'
-      ]
-    ]
-  ],
-
-  [
-    [
-      'Есть ли у ваших близких кровных родственников проблемы со зрением или заболевания глаз?',
-      'Жақын қан туыстарыңызда көру бұзылыстары немесе көз аурулары бар ма?',
-      'Do your close biological relatives have vision problems or eye diseases?'
-    ],
-    u
-  ],
-
-  [
-    [
-      'Считаете ли вы, что длительное использование электронных устройств может влиять на состояние зрения?',
-      'Электрондық құрылғыларды ұзақ пайдалану көру қабілетіне әсер етуі мүмкін деп ойлайсыз ба?',
-      'Do you think prolonged device use can affect vision?'
-    ],
-    [
-      ['Да','Нет','Затрудняюсь ответить'],
-      ['Иә','Жоқ','Жауап беруге қиналамын'],
-      ['Yes','No','Not sure']
-    ]
-  ],
-
-  [
-    [
-      'Знаете ли вы способы профилактики нарушений зрения?',
-      'Көру бұзылыстарының алдын алу тәсілдерін білесіз бе?',
-      'Do you know ways to help prevent vision problems?'
-    ],
-    [
-      ['Да','Знаю некоторые','Нет'],
-      ['Иә','Кейбірін білемін','Жоқ'],
-      ['Yes','I know some','No']
-    ]
-  ],
-
-  [
-    [
-      'Как вы оцениваете состояние своего зрения?',
-      'Көру қабілетіңізді қалай бағалайсыз?',
-      'How would you rate your vision?'
-    ],
-    [
-      [
-        'Отличное',
-        'Хорошее',
-        'Удовлетворительное',
-        'Плохое',
-        'Очень плохое'
-      ],
-      [
-        'Өте жақсы',
-        'Жақсы',
-        'Қанағаттанарлық',
-        'Нашар',
-        'Өте нашар'
-      ],
-      [
-        'Excellent',
-        'Good',
-        'Fair',
-        'Poor',
-        'Very poor'
-      ]
-    ]
-  ]
-
-];
-
-
-/* НАСТРОЙКИ */
-
-let lang = 0;
-let step = 0;
-let answers = {};
-let records = [];
-let done = false;
-let filter = 'all';
-let chartType = 'bar';
-
-const tr = (r,k,e) => [r,k,e][lang];
-
-const $ = id => document.getElementById(id);
-
-
-/* ПЕРЕВОД ВСЕГО САЙТА */
-
-const words = {
-
-  tag: [
-    'НАУЧНО-ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ',
-    'ҒЫЛЫМИ-ЗЕРТТЕУ ЖОБАСЫ',
-    'SCIENTIFIC RESEARCH PROJECT'
-  ],
-
-  head: [
-    'Посмотри на мир',
-    'Әлемге',
-    'See the world'
-  ],
-
-  accent: [
-    'иначе.',
-    'басқаша қара.',
-    'differently.'
-  ],
-
-  intro: [
-    'Исследование состояния зрения и зрительной нагрузки. Каждый взгляд имеет значение.',
-    'Көру қабілетін және көзге түсетін жүктемені зерттеу.',
-    'A study of vision and visual strain. Every perspective matters.'
-  ],
-
-  start: [
-    'Пройти опрос →',
-    'Сауалнамаға қатысу →',
-    'Take the survey →'
-  ],
-
-  more: [
-    'Подробнее',
-    'Толығырақ',
-    'Learn more'
-  ],
-
-  scroll: [
-    'ЛИСТАЙ ВНИЗ',
-    'ТӨМЕН ҚАРАЙ',
-    'SCROLL DOWN'
-  ],
-
-  about: [
-    '01 / О ПРОЕКТЕ',
-    '01 / ЖОБА ТУРАЛЫ',
-    '01 / ABOUT'
-  ],
-
-  aboutTitle: [
-    'Мир начинается с твоего взгляда.',
-    'Әлем сенің көзқарасыңнан басталады.',
-    'The world begins with your vision.'
-  ],
-
-  aboutText: [
-    'Изучаем состояние зрения, зрительную нагрузку и привычки использования электронных устройств среди людей разных возрастов.',
-    'Әртүрлі жас топтарының көру қабілетін және электрондық құрылғыларды пайдалану әдеттерін зерттейміз.',
-    'Exploring vision, visual strain and device use across age groups.'
-  ],
-
-  questions: [
-    'Вопросов',
-    'Сұрақ',
-    'Questions'
-  ],
-
-  languages: [
-    'Языка',
-    'Тіл',
-    'Languages'
-  ],
-
-  age: [
-    'Возраст участников',
-    'Қатысушылардың жасы',
-    'Participant age'
-  ],
-
-  research: [
-    '02 / ИССЛЕДОВАНИЕ',
-    '02 / ЗЕРТТЕУ',
-    '02 / RESEARCH'
-  ],
-
-  surveyTitle: [
-    'Твой ответ имеет значение.',
-    'Сенің жауабың маңызды.',
-    'Your answer matters.'
-  ],
-
-  voluntary: [
-    'Участие добровольное. Опрос не является медицинской диагностикой. Для проверки прототипа используйте условные ответы.',
-    'Қатысу ерікті. Сауалнама медициналық диагностика емес. Үлгіні тексеру үшін шартты жауаптарды пайдаланыңыз.',
-    'Participation is voluntary. This is not a medical diagnosis. Use fictional answers to test the prototype.'
-  ],
-
-  stats: [
-    '03 / СТАТИСТИКА',
-    '03 / СТАТИСТИКА',
-    '03 / STATISTICS'
-  ],
-
-  statsTitle: [
-    'Исследование в цифрах.',
-    'Зерттеу сандармен.',
-    'Research in numbers.'
-  ],
-
-  demo: [
-    'Демонстрационная статистика. Исходные 60 анкет вымышлены.',
-    'Сынақ статистикасы. Бастапқы 60 сауалнама ойдан шығарылған.',
-    'Demo statistics. The initial 60 responses are fictional.'
-  ]
-
-};
-
-
-/* ДЕМОНСТРАЦИОННЫЕ АНКЕТЫ */
-
-const demo = Array.from(
-  {length:60},
-  (_,i) => Object.fromEntries(
-
-    q.map((item,j) => [
-
-      j,
-
-      j === 4
-
-        ? [(i+j)%9]
-
-        : (i*(j+1)+Math.floor(i/7)+j)
-          % item[1][0].length
-
-    ])
-
-  )
-
-);
-
-
-/* ПЛАВНАЯ ПРОКРУТКА */
-
-function go(id) {
-
-  $(id).scrollIntoView({
-
-    behavior: matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches ? 'auto' : 'smooth'
-
-  });
-
-}
-
-
-/* ОТОБРАЖЕНИЕ ОПРОСА */
-
-function render(animate = true) {
-
-  const b = $('question');
-
-  if(done) {
-
-    b.innerHTML = `
-
-      <h2>
-
-        ${tr(
-          'Спасибо за участие!',
-          'Қатысқаныңызға рақмет!',
-          'Thank you!'
-        )}
-
-      </h2>
-
-      <p>
-
-        ${tr(
-          'Тестовая анкета добавлена в демонстрационную статистику.',
-          'Сынақ сауалнамасы үлгі статистикасына қосылды.',
-          'Your test response was added to the demo statistics.'
-        )}
-
-      </p>
-
-      <button id="again">
-
-        ${tr(
-          'Пройти заново',
-          'Қайта өту',
-          'Retake survey'
-        )}
-
-      </button>
-
-    `;
-
-    $('again').onclick = () => {
-
-      step = 0;
-      answers = {};
-      done = false;
-
-      render();
-
-    };
-
-    return;
-
-  }
-
-  const p = Object.keys(answers).length * 5;
-
-  b.innerHTML = `
-
-    <div class="row"
-      style="color:var(--accent);font-size:12px">
-
-      <span>
-
-        ${tr(
-          'ВОПРОС',
-          'СҰРАҚ',
-          'QUESTION'
-        )}
-
-        ${step+1} / 20
-
-      </span>
-
-      <span>${p}%</span>
-
-    </div>
-
-    <div class="bar" style="margin-top:12px">
-
-      <div class="fill" style="width:${p}%"></div>
-
-    </div>
-
-    <div style="${
-      animate ? 'animation:focus .45s both' : ''
-    }">
-
-      <h3>${q[step][0][lang]}</h3>
-
-      ${step === 4 ? `
-
-        <p>
-
-          ${tr(
-            'Можно выбрать несколько вариантов',
-            'Бірнеше жауап таңдауға болады',
-            'Select multiple answers'
-          )}
-
-        </p>
-
-      ` : ''}
-
-      <div id="options"></div>
-
-    </div>
-
-    <div class="row"
-      style="margin-top:24px">
-
-      <button id="back"
-        ${step === 0 ? 'disabled' : ''}>
-
-        ← ${tr('Назад','Артқа','Back')}
-
-      </button>
-
-      <button id="next"
-        class="primary"
-        ${answers[step] === undefined
-          ? 'disabled' : ''}>
-
-        ${step === 19
-
-          ? tr('Завершить','Аяқтау','Submit')
-
-          : tr('Далее','Келесі','Next')
-
-        } →
-
-      </button>
-
-    </div>
-
-  `;
-
-
-  q[step][1][lang].forEach((opt,i) => {
-
-    const el = document.createElement('button');
-
-    const selected = step === 4
-
-      ? (answers[step] || []).includes(i)
-
-      : answers[step] === i;
-
-    el.className = 'option' +
-      (selected ? ' chosen' : '');
-
-    el.textContent =
-
-      (selected
-
-        ? '✓  '
-
-        : step === 4 ? '□  ' : '○  '
-
-      ) + opt;
-
-    el.setAttribute(
-      'aria-pressed',
-      String(selected)
-    );
-
-    el.onclick = () => {
-
-      if(step === 4) {
-
-        let a = answers[step] || [];
-
-        a = a.includes(i)
-
-          ? a.filter(v => v !== i)
-
-          : i >= 7
-
-            ? [i]
-
-            : [...a.filter(v => v < 7),i];
-
-        if(a.length) {
-
-          answers[step] = a;
-
-        } else {
-
-          delete answers[step];
-
-        }
-
-      } else {
-
-        answers[step] = i;
-
-      }
-
-      render(false);
-
-    };
-
-    $('options').appendChild(el);
-
-  });
-
-
-  $('back').onclick = () => {
-
-    if(step > 0) {
-
-      step--;
-
-      render();
-
-    }
-
-  };
-
-
-  $('next').onclick = () => {
-
-    if(answers[step] === undefined) return;
-
-    if(step < 19) {
-
-      step++;
-
-      render();
-
-    } else {
-
-      if(Object.keys(answers).length !== 20) return;
-
-      records.push(
-        JSON.parse(JSON.stringify(answers))
-      );
-
-      done = true;
-
-      render();
-
-      stats();
-
-      go('stats');
-
-    }
-
-  };
-
-}
-
-
-/* ЦВЕТА ДИАГРАММ */
-
-const colors = [
-
-  '#219caf',
-  '#5686bc',
-  '#66b2a0',
-  '#c4a35f',
-  '#9d87c6',
-  '#c17b86',
-  '#7a9ba9',
-  '#84929e',
-  '#60727b'
-
-];
-
-
-/* СТАТИСТИКА */
-
-function stats() {
-
-  const all = [...demo,...records];
-
-  const data = all.filter(r =>
-
-    filter === 'all'
-
-    || r[0] === Number(filter)
-
-  );
-
-  const b = $('results');
-
-  b.innerHTML = `
-
-    <div class="panel">
-
-      <div style="
-        font-size:52px;
-        font-weight:300;
-        color:var(--accent)
-      ">
-
-        ${all.length}
-
-      </div>
-
-      <p>
-
-        ${tr(
-          'Анкет в демонстрации',
-          'Үлгідегі сауалнамалар',
-          'Demo responses'
-        )}
-
-      </p>
-
-      <p>
-
-        ${tr(
-          'Добавлено при проверке',
-          'Тексеру кезінде қосылды',
-          'Added during testing'
-        )}: ${records.length}
-
-      </p>
-
-      <select id="ageFilter" style="width:100%">
-
-        <option value="all">
-
-          ${tr(
-            'Все возрасты',
-            'Барлық жас',
-            'All ages'
-          )}
-
-        </option>
-
-        ${q[0][1][lang].map((v,i) =>
-
-          `<option value="${i}">${v}</option>`
-
-        ).join('')}
-
-      </select>
-
-      <p>
-
-        ${tr(
-          'Анкет в выбранной группе',
-          'Таңдалған топтағы сауалнамалар',
-          'Responses in selected group'
-        )}: ${data.length}
-
-      </p>
-
-      <div class="actions">
-
-        <button id="bars"
-          class="${chartType === 'bar'
-            ? 'active' : ''}">
-
-          ${tr(
-            'Столбчатые',
-            'Бағандық',
-            'Bars'
-          )}
-
-        </button>
-
-        <button id="pies"
-          class="${chartType === 'pie'
-            ? 'active' : ''}">
-
-          ${tr(
-            'Круговые',
-            'Дөңгелек',
-            'Pie charts'
-          )}
-
-        </button>
-
-      </div>
-
-    </div>
-
-  `;
-
-
-  $('ageFilter').value = filter;
-
-  $('ageFilter').onchange = e => {
-
-    filter = e.target.value;
-
-    stats();
-
-  };
-
-
-  $('bars').onclick = () => {
-
-    chartType = 'bar';
-
-    stats();
-
-  };
-
-
-  $('pies').onclick = () => {
-
-    chartType = 'pie';
-
-    stats();
-
-  };
-
-
-  const rows = [
-
-    [
-
-      tr('Вопрос','Сұрақ','Question'),
-
-      tr('Ответ','Жауап','Answer'),
-
-      tr('Количество','Саны','Count'),
-
-      tr('Процент','Пайыз','Percent')
-
-    ]
-
-  ];
-
-
-  q.forEach((item,i) => {
-
-    const card = document.createElement('div');
-
-    card.className = 'panel';
-
-    card.style.marginTop = '16px';
-
-    card.innerHTML = `
-
-      <h3>${i+1}. ${item[0][lang]}</h3>
-
-    `;
-
-
-    const counts = item[1][lang].map((_,j) =>
-
-      data.filter(r =>
-
-        i === 4
-
-          ? r[i].includes(j)
-
-          : r[i] === j
-
-      ).length
-
-    );
-
-
-    /* КРУГОВЫЕ ДИАГРАММЫ */
-
-    if(chartType === 'pie'
-      && i !== 4
-      && data.length) {
-
-      let at = 0;
-
-      const stops = counts.map((n,j) => {
-
-        const start = at;
-
-        at += n / data.length * 100;
-
-        return `${colors[j]} ${start}% ${at}%`;
-
-      });
-
-
-      card.insertAdjacentHTML(
-
-        'beforeend',
-
-        `
-
-        <div style="
-          width:155px;
-          height:155px;
-          border-radius:50%;
-          background:conic-gradient(${stops.join(',')});
-          margin:20px auto;
-          display:grid;
-          place-items:center;
-        ">
-
-          <div style="
-            width:100px;
-            height:100px;
-            background:var(--panel);
-            border-radius:50%;
-            display:grid;
-            place-items:center;
-            font-size:24px;
-          ">
-
-            ${data.length}
-
-          </div>
-
-        </div>
-
-        `
-
-      );
-
-    }
-
-
-    /* ПРОЦЕНТЫ И СТОЛБЧАТЫЕ ДИАГРАММЫ */
-
-    item[1][lang].forEach((opt,j) => {
-
-      const n = counts[j];
-
-      const p = data.length
-
-        ? 100 * n / data.length
-
-        : 0;
-
-
-      rows.push([
-
-        item[0][lang],
-
-        opt,
-
-        n,
-
-        p.toFixed(1)
-
-      ]);
-
-
-      card.insertAdjacentHTML(
-
-        'beforeend',
-
-        `
-
-        <div class="statline">
-
-          <span>${opt}</span>
-
-          <span>${n} · ${p.toFixed(1)}%</span>
-
-        </div>
-
-        <div class="bar">
-
-          <div class="fill"
-
-            style="
-              width:${p}%;
-              background:${colors[j]};
-            ">
-
-          </div>
-
-        </div>
-
-        `
-
-      );
-
-    });
-
-
-    if(i === 4) {
-
-      card.insertAdjacentHTML(
-
-        'beforeend',
-
-        `<p>
-
-          ${tr(
-            'Сумма процентов может превышать 100% при множественном выборе.',
-            'Бірнеше жауап таңдалса, пайыздар қосындысы 100%-дан асуы мүмкін.',
-            'Multiple selections may total more than 100%.'
-          )}
-
-        </p>`
-
-      );
-
-    }
-
-    b.appendChild(card);
-
-  });
-
-
-  /* ВЫГРУЗКА СТАТИСТИКИ В EXCEL */
-
-  const ex = document.createElement('button');
-
-  ex.style.marginTop = '22px';
-
-  ex.textContent = tr(
-
-    'Таблица для Excel',
-
-    'Excel кестесі',
-
-    'Excel table'
-
-  );
-
-
-  ex.onclick = () => {
-
-    const csv = '\uFEFF' +
-
-      rows.map(row =>
-
-        row.map(value =>
-
-          '"' +
-
-          String(value).replace(/"/g,'""') +
-
-          '"'
-
-        ).join(';')
-
-      ).join('\r\n');
-
-
-    const blob = new Blob(
-
-      [csv],
-
-      {type:'text/csv;charset=utf-8'}
-
-    );
-
-
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement('a');
-
-    a.href = url;
-
-    a.download = 'eye-study-demo-statistics.csv';
-
-    document.body.appendChild(a);
-
-    a.click();
-
-    a.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url),1000);
-
-  };
-
-  b.appendChild(ex);
-
-}
-
-
-/* ПЕРЕКЛЮЧЕНИЕ ЯЗЫКОВ */
-
-function setLanguage(n) {
-
-  lang = n;
-
-  document.documentElement.lang =
-
-    ['ru','kk','en'][lang];
-
-
-  document.querySelectorAll('[data-lang]')
-
-    .forEach(button => {
-
-      const active =
-
-        Number(button.dataset.lang) === lang;
-
-      button.classList.toggle('active',active);
-
-      button.setAttribute(
-        'aria-pressed',
-        String(active)
-      );
-
-    });
-
-
-  document.querySelectorAll('[data-t]')
-
-    .forEach(element => {
-
-      element.textContent =
-
-        words[element.dataset.t][lang];
-
-    });
-
-
-  $('theme').setAttribute(
-
-    'aria-label',
-
-    tr(
-      'Сменить тему',
-      'Тақырыпты ауыстыру',
-      'Switch theme'
-    )
-
-  );
-
-
-  try {
-
-    localStorage.setItem(
-
-      'eye-study-language',
-
-      String(lang)
-
-    );
-
-  } catch(error) {}
-
-
-  render(false);
-
-  stats();
-
-}
-
-
-document.querySelectorAll('[data-lang]')
-
-  .forEach(button => {
-
-    button.onclick = () => {
-
-      setLanguage(Number(button.dataset.lang));
-
-    };
-
-  });
-
-
-/* КНОПКИ ПРОКРУТКИ */
-
-document.querySelectorAll('[data-go]')
-
-  .forEach(button => {
-
-    button.onclick = () => {
-
-      go(button.dataset.go);
-
-    };
-
-  });
-
-
-/* СВЕТЛАЯ И ТЕМНАЯ ТЕМЫ */
-
-function setTheme(light) {
-
-  document.body.classList.toggle('light',light);
-
-  $('theme').textContent = light ? '☾' : '☀';
-
-  $('theme').setAttribute(
-    'aria-pressed',
-    String(light)
-  );
-
-  try {
-
-    localStorage.setItem(
-
-      'eye-study-theme',
-
-      light ? 'light' : 'dark'
-
-    );
-
-  } catch(error) {}
-
-}
-
-
-$('theme').onclick = () => {
-
-  setTheme(
-
-    !document.body.classList.contains('light')
-
-  );
-
-};
-
-
-/* ЗАПОМИНАНИЕ ЯЗЫКА И ТЕМЫ */
-
-try {
-
-  const savedLang = Number(
-
-    localStorage.getItem('eye-study-language')
-
-  );
-
-  if([0,1,2].includes(savedLang)) {
-
-    lang = savedLang;
-
-  }
-
-
-  setTheme(
-
-    localStorage.getItem('eye-study-theme')
-
-    === 'light'
-
-  );
-
-} catch(error) {}
-
-
-/* АНИМАЦИИ ПРИ ПРОКРУТКЕ */
-
-if(
-
-  'IntersectionObserver' in window
-
-  && !matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches
-
-) {
-
-  const observer = new IntersectionObserver(
-
-    entries => {
-
-      entries.forEach(entry => {
-
-        if(entry.isIntersecting) {
-
-          entry.target.classList.add('visible');
-
-          observer.unobserve(entry.target);
-
-        }
-
-      });
-
-    },
-
-    {threshold:.02}
-
-  );
-
-
-  document.body.classList.add('motion');
-
-
-  document.querySelectorAll('.reveal')
-
-    .forEach(element => {
-
-      observer.observe(element);
-
-    });
 
 }
 
