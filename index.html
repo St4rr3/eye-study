@@ -828,7 +828,7 @@ const SUPABASE_KEY =
 
 const TABLE = 'eye_study_responses';
 
-const STORAGE_KEY = 'eye-study-cloud-v1';
+const STORAGE_KEY = 'eye-study-cloud-v2';
 
 const $ = id => document.getElementById(id);
 
@@ -844,7 +844,7 @@ let withdrawing=false;
 let chart='bar';
 let submitted=null;
 let ageFilter=-1, statsSeq=0;
-const TOKEN_KEY='eye-study-submission-token-v1';
+const TOKEN_KEY='eye-study-submission-token-v2';
 let token=read(TOKEN_KEY);
 async function rpc(name,body){const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!res.ok)throw Error(await res.text());return res.json();}
 
