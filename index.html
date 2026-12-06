@@ -750,6 +750,7 @@ footer{
     <div class="privacy">
       <h3 data-t="privacyTitle"></h3>
       <p data-t="privacyText"></p>
+      <details style="margin:10px 0"><summary data-t="privacyDetailsTitle" style="cursor:pointer;color:var(--accent)"></summary><p data-t="privacyDetails"></p></details>
       <p data-t="voluntary"></p>
       <p data-t="minor"></p>
     </div>
@@ -1228,9 +1229,15 @@ consentText:[
 privacyTitle:['Конфиденциальность','Құпиялылық','Confidentiality'],
 
 privacyText:[
- 'Анкета не запрашивает имя, фамилию, телефон или адрес. Вымышленные тестовые ответы отправляются в облачную базу Supabase, размещенную в Индии. Копия тестовой анкеты сохраняется в браузере. Индивидуальные ответы не предназначены для публичного доступа.',
- 'Сауалнама аты-жөніңізді, телефон нөміріңізді немесе мекенжайыңызды сұрамайды. Ойдан шығарылған сынақ жауаптары Үндістандағы Supabase бұлттық дерекқорына жіберіледі. Сынақ сауалнамасының көшірмесі браузерде сақталады. Жеке жауаптар жалпыға қолжетімді болмауы тиіс.',
- 'The survey does not request your name, phone number or address. Fictional test responses are sent to a Supabase cloud database hosted in India. A copy is stored in your browser. Individual responses are not intended for public access.'
+ 'Анкета не запрашивает имя, фамилию, телефон или адрес. Индивидуальные ответы не публикуются.',
+ 'Сауалнама аты-жөніңізді, телефон нөміріңізді немесе мекенжайыңызды сұрамайды. Жеке жауаптар жарияланбайды.',
+ 'The survey does not request your name, phone number or address. Individual responses are not published.'
+],
+privacyDetailsTitle:['Подробнее о хранении данных','Деректерді сақтау туралы толығырақ','Data storage details'],
+privacyDetails:[
+ 'Тестовые ответы сохраняются в облачной базе Supabase (Индия). Копия анкеты сохраняется в браузере.',
+ 'Сынақ жауаптары Supabase бұлттық дерекқорында (Үндістан) сақталады. Сауалнама көшірмесі браузерде сақталады.',
+ 'Test responses are stored in Supabase cloud storage (India). A copy is stored in your browser.'
 ],
 
 voluntary:[
