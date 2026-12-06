@@ -843,6 +843,10 @@ let confirming=false;
 let withdrawing=false;
 let chart='bar';
 let submitted=null;
+let ageFilter=-1, statsSeq=0;
+const TOKEN_KEY='eye-study-submission-token-v1';
+let token=read(TOKEN_KEY);
+async function rpc(name,body){const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!res.ok)throw Error(await res.text());return res.json();}
 
 const tr=(...v)=>v[lang];
 
@@ -1282,9 +1286,9 @@ lockedText:[
 ],
 
 statsNotice:[
- 'Ниже показаны результаты вашей тестовой анкеты. Общая статистика всех участников пока не подключена.',
- 'Төменде сіздің сынақ сауалнамаңыздың нәтижелері көрсетілген. Барлық қатысушылардың ортақ статистикасы әлі қосылмаған.',
- 'Your test response is shown below. Combined statistics from all participants are not yet connected.'
+ 'Обобщенные результаты тестовых анкет из облачного хранилища. Это не результаты настоящего исследования.',
+ 'Бұлттағы сынақ сауалнамаларының жинақталған нәтижелері. Бұл нақты зерттеу нәтижелері емес.',
+ 'Aggregate test responses from cloud storage. These are not actual research results.'
 ]
 
 };
@@ -1395,28 +1399,8 @@ async function sendResponse(){
   const response=JSON.parse(JSON.stringify(answers));
 
   try{
-    const result=await fetch(
-      SUPABASE_URL+'/rest/v1/'+TABLE,
-      {
-        method:'POST',
-        headers:{
-          'apikey':SUPABASE_KEY,
-          'Content-Type':'application/json',
-          'Prefer':'return=minimal'
-        },
-        body:JSON.stringify({
-          answers:response,
-          consent:true,
-          privacy_accepted:true,
-          language:['ru','kk','en'][lang]
-        })
-      }
-    );
-
-    if(!result.ok){
-      const message=await result.text();
-      throw new Error(message);
-    }
+    if(!token){token=crypto.randomUUID();if(!save(TOKEN_KEY,token)){token=null;throw Error('Local storage unavailable');}}
+    if(await rpc('eye_submit',{p_token:token,p_answers:response,p_consent:true,p_privacy:true,p_language:['ru','kk','en'][lang]})!==true)throw Error('Submission not confirmed');
 
   }catch(error){
 
@@ -1725,134 +1709,42 @@ const colors=[
  '#80a2b8','#c0759a','#798bb1'
 ];
 
-function stats(){
-
+async function stats(){
+  const seq=++statsSeq;
   $('locked').hidden=done;
   $('openStats').hidden=!done;
-
   const b=$('results');
-
   b.innerHTML='';
-
-  if(!done||!submitted)return;
-
-  b.innerHTML=`
-    <div class="panel">
-
-      <small>${tr(
-        'ВАША ТЕСТОВАЯ АНКЕТА',
-        'СІЗДІҢ СЫНАҚ САУАЛНАМАҢЫЗ',
-        'YOUR TEST RESPONSE'
-      )}</small>
-
-      <div class="gradient" style="font-size:4.8em;line-height:1.2">
-        01
-      </div>
-
-      <p>${tr(
-        'Анкета отправлена в общее хранилище.',
-        'Сауалнама ортақ дерекқорға жіберілді.',
-        'Response submitted to the shared database.'
-      )}</p>
-
-      <div class="flex">
-        <button id="bars" class="${chart==='bar'?'active':''}">
-          ${tr('Столбчатые','Бағандық','Bars')}
-        </button>
-        <button id="pies" class="${chart==='pie'?'active':''}">
-          ${tr('Круговые','Дөңгелек','Pie charts')}
-        </button>
-      </div>
-
-    </div>`;
-
-  $('bars').onclick=()=>{chart='bar';stats()};
-  $('pies').onclick=()=>{chart='pie';stats()};
-
-  const rows=[[
-    tr('Вопрос','Сұрақ','Question'),
-    tr('Ответ','Жауап','Answer')
-  ]];
-
+  if(!done)return;
+  const message=(v)=>{const p=document.createElement('p');p.textContent=v;b.appendChild(p)};
+  const refresh=()=>{const button=document.createElement('button');button.textContent=tr('Обновить','Жаңарту','Refresh');button.onclick=()=>stats();b.appendChild(button)};
+  if(!token){message(tr('Эта анкета отправлена до обновления. Общая статистика доступна для новых анкет.','Бұл сауалнама жаңартуға дейін жіберілді. Ортақ статистика жаңа сауалнамаларға қолжетімді.','This response predates the update. Aggregate statistics are available for new submissions.'));return}
+  message(tr('Загрузка статистики…','Статистика жүктелуде…','Loading statistics…'));
+  let data;
+  try{data=await rpc('eye_statistics',{p_token:token,p_age:ageFilter})}
+  catch(e){if(seq!==statsSeq)return;b.innerHTML='';message(tr('Не удалось загрузить статистику.','Статистиканы жүктеу мүмкін болмады.','Could not load statistics.'));refresh();return}
+  if(seq!==statsSeq)return;
+  const total=Number(data.total),n=Number(data.filtered_total);
+  if(!Number.isSafeInteger(total)||!Number.isSafeInteger(n)||n<0||total<n){b.innerHTML='';message(tr('Ошибка данных','Деректер қатесі','Data error'));return}
+  b.innerHTML=`<div class="panel"><small>${tr('ОБЩАЯ СТАТИСТИКА · ТЕСТ','ОРТАҚ СТАТИСТИКА · СЫНАҚ','AGGREGATE STATISTICS · TEST')}</small><div class="gradient" style="font-size:4.8em;line-height:1.2">${total}</div><p>${tr('Всего тестовых анкет','Барлық сынақ сауалнамалары','Total test responses')}</p><label for="ageFilter">${tr('Возрастная категория','Жас санаты','Age group')}</label><select id="ageFilter" style="width:100%;margin:10px 0"><option value="-1">${tr('Все возрасты','Барлық жас','All ages')}</option>${q[0][1][lang].map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select><p>${tr('Анкет в выбранной группе','Таңдалған топтағы сауалнамалар','Responses in selected group')}: ${n}</p><div class="flex"><button id="bars" class="${chart==='bar'?'active':''}">${tr('Столбчатые','Бағандық','Bars')}</button><button id="pies" class="${chart==='pie'?'active':''}">${tr('Круговые','Дөңгелек','Pie charts')}</button><button id="refreshStats">${tr('Обновить','Жаңарту','Refresh')}</button></div></div>`;
+  $('ageFilter').value=String(ageFilter);$('ageFilter').onchange=e=>{ageFilter=Number(e.target.value);stats()};
+  $('bars').onclick=()=>{chart='bar';stats()};$('pies').onclick=()=>{chart='pie';stats()};$('refreshStats').onclick=()=>stats();
+  const group=ageFilter===-1?tr('Все возрасты','Барлық жас','All ages'):q[0][1][lang][ageFilter];
+  const rows=[[tr('Возраст','Жас','Age'),tr('Вопрос','Сұрақ','Question'),tr('Ответ','Жауап','Answer'),tr('Количество','Саны','Count'),tr('Процент','Пайыз','Percent'),tr('Анкет в группе','Топтағы сауалнамалар','Group responses')]];
+  if(!n)message(tr('В этой группе пока нет анкет.','Бұл топта сауалнама жоқ.','No responses in this group.'));
   q.forEach((item,i)=>{
-
-    const c=document.createElement('div');
-    c.className='panel';
-
-    c.innerHTML=`
-      <small>${String(i+1).padStart(2,'0')} / 20</small>
-      <h3>${item[0][lang]}</h3>`;
-
-    if(chart==='pie'&&i!==3){
-
-      c.insertAdjacentHTML('beforeend',`
-        <div class="donut"
-          style="background:${colors[submitted[i]]}">
-          <div class="donutCenter">1</div>
-        </div>`);
-    }
-
-    item[1][lang].forEach((opt,j)=>{
-
-      const selected=i===3
-        ?submitted[i].includes(j)
-        :submitted[i]===j;
-
-      if(selected)rows.push([item[0][lang],opt]);
-
-      c.insertAdjacentHTML('beforeend',`
-        <div class="statline">
-          <span>${opt}</span>
-          <span>${selected?'✓':'—'}</span>
-        </div>
-
-        <div class="bar">
-          <div class="fill" style="width:${selected?100:0}%;
-            background:${colors[j]}"></div>
-        </div>`);
-    });
-
+    const c=document.createElement('div');c.className='panel';
+    c.innerHTML=`<small>${String(i+1).padStart(2,'0')} / 20</small><h3>${item[0][lang]}</h3>`;
+    const counts=item[1][lang].map((_,j)=>Math.min(n,Math.max(0,Number(data.counts?.[i]?.[j])||0)));
+    if(chart==='pie'&&i!==3&&n){let at=0;const stops=counts.map((v,j)=>{const prev=at;at+=100*v/n;return `${colors[j]} ${prev}% ${at}%`});c.insertAdjacentHTML('beforeend',`<div class="donut" aria-hidden="true" style="background:conic-gradient(${stops.join(',')})"><div class="donutCenter">${n}</div></div>`)}
+    item[1][lang].forEach((opt,j)=>{const count=counts[j],pct=n?100*count/n:0;rows.push([group,item[0][lang],opt,count,n?pct.toFixed(1):'',n]);c.insertAdjacentHTML('beforeend',`<div class="statline"><span>${opt}</span><span>${count} · ${n?pct.toFixed(1)+'%':'—'}</span></div><div class="bar"><div class="fill" style="width:${pct}%;background:${colors[j]}"></div></div>`)});
+    if(i===3){const p=document.createElement('p');p.textContent=tr('При множественном выборе сумма процентов может превышать 100%.','Бірнеше жауап таңдалса, пайыздар қосындысы 100%-дан асуы мүмкін.','Multiple selections may total more than 100%.');c.appendChild(p)}
     b.appendChild(c);
   });
-
-  const ex=document.createElement('button');
-
-  ex.className='primary';
-
-  ex.textContent=tr(
-    'Скачать ответы для Excel',
-    'Excel үшін жауаптарды жүктеу',
-    'Download answers for Excel'
-  );
-
-  ex.onclick=()=>{
-
-    const csv='\uFEFF'+rows.map(row=>
-      row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')
-    ).join('\r\n');
-
-    const url=URL.createObjectURL(
-      new Blob([csv],{type:'text/csv;charset=utf-8'})
-    );
-
-    const a=document.createElement('a');
-
-    a.href=url;
-    a.download='eye-study-test-response.csv';
-
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  };
-
+  const ex=document.createElement('button');ex.className='primary';ex.textContent=tr('Скачать статистику для Excel','Excel үшін статистиканы жүктеу','Download statistics for Excel');
+  ex.onclick=()=>{const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='eye-study-test-statistics.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
   b.appendChild(ex);
 }
-
-/* =====================================
-   ЯЗЫК
-===================================== */
 
 function setLang(n){
 
